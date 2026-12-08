@@ -7,6 +7,7 @@ import zestImg from "../assets/zest.png";
 import rideImg from "../assets/ride.png";
 import movieImg from "../assets/Movie recommendation system.png";
 
+//Web development projects
 const webProjects = [
   {
     id: 1,
