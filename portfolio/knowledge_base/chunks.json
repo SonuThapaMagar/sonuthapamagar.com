@@ -1,0 +1,117 @@
+[
+    {
+        "section": "1. About Me",
+        "text": "Section: 1. About Me\n\nSonu Thapa Magar is a frontend engineer from Nepal with professional experience building web applications using React, TypeScript, and modern frontend technologies. He has over one year of professional software development experience and is working toward becoming an engineer with expertise across full-stack development and Artificial Intelligence and Machine Learning.\n\nHe completed a Bachelor of Information and Communication Technology (BICT) degree from Virinchi College, Nepal, affiliated with Asia e University, Malaysia, in August 2026. He graduated with a GPA of 3.72.\n\nSonu began his professional career in frontend development and gradually gained exposure to backend development and full-stack application workflows. Alongside his professional software development experience, he completed a six-month AI/ML training program, where he explored machine learning, deep learning, computer vision, and modern AI technologies.",
+        "id": "portfolio-1"
+    },
+    {
+        "section": "1. About Me",
+        "text": "Section: 1. About Me\n\nHis current AI/ML interests include Computer Vision, Generative AI, and Large Language Models (LLMs). He is still learning and developing practical experience through coursework and projects. He has not yet decided on a specific research specialization and wants to explore different areas before choosing one.\n\nHis long-term ambition is to become an engineer who contributes to research, engineering, and innovation by exploring meaningful problems and developing practical solutions with real-world impact.",
+        "id": "portfolio-2"
+    },
+    {
+        "section": "2. Professional Experience",
+        "text": "Section: 2. Professional Experience\n\n### Frontend Developer — Codeed Incorporated\n**August 2025 – Present**\n\nSonu works as a Frontend Developer at Codeed Incorporated.\n\nHis responsibilities and contributions include:\n- Building and maintaining responsive UI components using React and TypeScript.\n- Developing dashboards, forms, listings, and other application workflows.\n- Integrating REST APIs using TanStack Query for data fetching and caching.\n- Managing application state using Zustand.\n- Translating Figma designs into production-ready responsive interfaces.\n- Collaborating with team members in Agile/Scrum workflows.\n- Participating in debugging, code reviews, and UI optimization.\n\n### Full Stack Intern — UBA Solutions\n**April 2025 – June 2025**\n\nSonu completed a Full Stack Internship at UBA Solutions.",
+        "id": "portfolio-3"
+    },
+    {
+        "section": "2. Professional Experience",
+        "text": "Section: 2. Professional Experience\n\nDuring the internship, he:\n- Built a web-based font exploration platform.\n- Implemented font customization and real-time preview features.\n- Integrated the Google Fonts API.\n- Worked with structured font data and interactive typography controls.\n- Contributed to frontend and backend integration.\n- Participated in testing, debugging, feature development, and deployment support.",
+        "id": "portfolio-4"
+    },
+    {
+        "section": "3. Technical Skills",
+        "text": "Section: 3. Technical Skills\n\n### Frontend Development\n- React\n- Next.js\n- TypeScript\n- JavaScript (ES6+)\n- HTML5\n- CSS3\n- Tailwind CSS\n- Shadcn UI\n\n### State Management and Data Fetching\n- Redux Toolkit\n- TanStack Query\n- Zustand\n\n### Backend and APIs\n- REST APIs\n- JSON\n- Python\n- FastAPI\n- Java Spring Boot\n\n### AI and Machine Learning — Currently Learning\nSonu is developing practical experience with the following technologies through coursework and projects:\n- Python\n- NumPy\n- Pandas\n- Matplotlib\n- Seaborn\n- Scikit-learn\n- PyTorch\n- OpenCV\n- Ultralytics YOLO\n- Hugging Face Transformers\n- Google Colab\n- SQL\n\nHis current learning interests include:\n- Machine Learning\n- Deep Learning\n- Computer Vision\n- Generative AI\n- Large Language Models\n- Recommendation Systems\n- Retrieval-Augmented Generation (RAG)",
+        "id": "portfolio-5"
+    },
+    {
+        "section": "3. Technical Skills",
+        "text": "Section: 3. Technical Skills\n\n**Skill-level guidance:** These technologies represent tools Sonu has used or explored in learning and project work. They should not be described as expert-level or professional AI/ML proficiency.\n\n### Developer Tools\n- Git\n- GitHub\n- Docker\n- Jira\n- Visual Studio Code\n- Google Colab\n\n### Core Software Development Concepts\n- Responsive web design\n- Component-based architecture\n- API integration\n- UI development\n- Object-oriented programming\n- Data preprocessing\n- Feature engineering\n- Agile/Scrum\n- Cross-browser compatibility",
+        "id": "portfolio-6"
+    },
+    {
+        "section": "4. Projects",
+        "text": "Section: 4. Projects\n\n### 4.1 Movie Recommendation System — WatchNext\n\n**Live Demo:** https://movie-recommendation-system-topaz.vercel.app/\n\nWatchNext is a full-stack movie recommendation application designed to help users discover movies through content-based filtering.\n\nThe recommendation engine uses TF-IDF to represent movie features and cosine similarity to identify movies with similar characteristics.\n\n**Technology stack:**\n- Frontend: React, TypeScript, Vite\n- Backend: Python, FastAPI\n- Database: PostgreSQL\n- ORM and migrations: SQLAlchemy, Alembic\n- Recommendation techniques: TF-IDF and cosine similarity\n- Deployment: Vercel\n\n**Feature status:** The deployed application’s features work except for the Explore feature, which is currently not working.\n\n### 4.2 ASL Hand Detection and Sign Classification\n\nThis computer-vision project recognizes American Sign Language (ASL) digits from 0–9 and lowercase letters from a–z.\n\nIt uses a two-stage pipeline:",
+        "id": "portfolio-7"
+    },
+    {
+        "section": "4. Projects",
+        "text": "Section: 4. Projects\n\n1. YOLO detects and locates a hand in an image by producing a bounding box.\n2. The detected hand is cropped, preprocessed, and passed to a CNN-based classifier that predicts the corresponding sign.\n\nYOLO is responsible for hand detection, while the classification model is responsible for recognizing the sign.\n\n**Dataset:**\n- 2,515 classification images.\n- 36 classes: digits 0–9 and letters a–z.\n- 80/20 stratified training and validation split.\n- 2,012 training images and 503 validation images.\n- The YOLO detector uses a separate annotated hand-detection dataset.\n\n**Models compared:**\n\n| Model | Validation accuracy | Validation loss | Training time |\n|---|---:|---:|---:|\n| VGG16 | 90.26% | 0.3162 | 351.40 s |\n| ResNet18 | 96.82% | 0.0874 | 68.26 s |\n| AlexNet | 92.05% | 0.2705 | 865.84 s |\n| Custom CNN | 89.86% | 0.2806 | 398.51 s |",
+        "id": "portfolio-8"
+    },
+    {
+        "section": "4. Projects",
+        "text": "Section: 4. Projects\n\nResNet18 achieved the best results among the compared classifiers, with 96.82% validation accuracy, 0.0874 validation loss, and 68.26 seconds of training time.\n\n**Custom CNN details:**\n- Three convolutional blocks with 32, 64, and 128 filters.\n- ReLU activation and max pooling.\n- Adaptive average pooling.\n- Fully connected layer with 256 neurons.\n- Dropout of 0.3.\n- 36 output classes.\n- 135,524 trainable parameters.\n- Validation accuracy: 89.86%.\n- Training accuracy: 85.83%.\n\n**YOLO hand-detection results:**\n- Precision: 0.959\n- Recall: 0.962\n- mAP@50: 0.972\n- mAP@50–95: 0.679\n\nIn the reported end-to-end demonstration, an input image was detected, cropped, and classified as the sign \"j\" with 98.55% confidence.",
+        "id": "portfolio-9"
+    },
+    {
+        "section": "4. Projects",
+        "text": "Section: 4. Projects\n\n**Evaluation limitation:** Five-fold stratified cross-validation of the custom CNN produced an average accuracy of 28.23%, considerably lower than its 89.86% single-split validation accuracy. The evaluation setup needs further debugging, particularly class-label mapping, preprocessing, and training data. This result is an important limitation and should not be hidden when discussing the project.\n\n**Technologies:** Python, PyTorch, torchvision, OpenCV, Pillow, Ultralytics YOLO, scikit-learn, Google Colab.\n\n### 4.3 Feature Engineering and Machine Learning Pipeline\n\nThis project focuses on preparing a housing dataset for a machine learning regression task.\n\nThe dataset contains 1,460 records and 81 columns. The target variable is SalePrice, which represents the sale price of a house.\n\nThe work included exploratory data analysis, feature engineering, preprocessing, and building a machine learning pipeline using scikit-learn.",
+        "id": "portfolio-10"
+    },
+    {
+        "section": "4. Projects",
+        "text": "Section: 4. Projects\n\n**Seven engineered features:**\n1. TotalSF — combines basement, first-floor, and second-floor area.\n2. TotalBathrooms — combines full and half bathrooms.\n3. TotalPorchSF — combines porch and deck areas.\n4. HouseAge — calculates the age of a house when it was sold.\n5. RemodelAge — calculates the time since the last remodeling.\n6. GarageAge — calculates the age of the garage.\n7. TotalSFPerRoom — calculates total floor area per room.\n\n**Preprocessing and pipeline:**\n- Numerical missing values handled with median imputation.\n- Numerical features scaled using StandardScaler.\n- Categorical missing values handled with most-frequent imputation.\n- Categorical features encoded using OneHotEncoder.\n- ColumnTransformer used to apply different preprocessing steps to numerical and categorical columns.\n- Linear Regression connected to the preprocessing steps through a scikit-learn Pipeline.",
+        "id": "portfolio-11"
+    },
+    {
+        "section": "4. Projects",
+        "text": "Section: 4. Projects\n\nThe pipeline helps maintain consistent preprocessing between training and testing data and reduces the risk of data leakage.\n\n**Important limitation:** The project report does not provide final model evaluation metrics such as R² or RMSE. No model accuracy should be claimed.\n\n**Technologies:** Python, Pandas, NumPy, Matplotlib, Seaborn, scikit-learn.\n\n### 4.4 Library Management System\n\nThe Library Management System is a Python console application developed using object-oriented programming principles.\n\nIt allows a librarian to:\n- Add books.\n- Register students and faculty members.\n- Issue and return books.\n- Search books by title or author.\n- View books and registered members.\n- Track total and available book copies.\n- Apply different borrowing limits to different member types.\n\nThe system uses CSV files to persist books, members, and borrowing records after the application closes.",
+        "id": "portfolio-12"
+    },
+    {
+        "section": "4. Projects",
+        "text": "Section: 4. Projects\n\n**Object-oriented design:**\n- Book\n- Member (base class)\n- Student (inherits from Member)\n- Faculty (inherits from Member)\n- Library\n\nStudents can borrow up to three books, while faculty members can borrow up to five books.\n\nThe project includes custom exceptions for invalid operations and was tested with 13 test cases, all of which passed.\n\n**Technologies:** Python, object-oriented programming, inheritance, custom exceptions, CSV file handling.\n\nThis is a software engineering and Python programming project, rather than a machine learning model project.",
+        "id": "portfolio-13"
+    },
+    {
+        "section": "5. Additional Software Projects",
+        "text": "Section: 5. Additional Software Projects\n\nSonu has also contributed to the following web and software projects:\n\n### Omnidesk\nA real-time messaging interface built with React, WebSockets, REST APIs, and Tailwind CSS. It supports live chat, instant updates, authentication, and messaging workflows.\n\n### Veritas HR\nA recruitment platform built with React, TypeScript, Tailwind CSS, and Shadcn UI. It includes candidate-facing job listings, application workflows, form validation, and responsive UI components.\n\n### MedFind\nA healthcare discovery platform built with Next.js, React, Tailwind CSS, and Vercel. It includes dynamic routing, search, filtering, and responsive layouts.\n\n### Athletix\nA sports booking system built using Java Spring Boot, WebSockets, eSewa integration, and Tailwind CSS. It supports reservation workflows, payment integration, and real-time booking updates.",
+        "id": "portfolio-14"
+    },
+    {
+        "section": "5. Additional Software Projects",
+        "text": "Section: 5. Additional Software Projects\n\n### CodeedLabs\nA course catalog and course detail interface built with React, TypeScript, and Tailwind CSS, featuring reusable components and responsive layouts.",
+        "id": "portfolio-15"
+    },
+    {
+        "section": "6. Career Goals and Interests",
+        "text": "Section: 6. Career Goals and Interests\n\nSonu wants to grow beyond frontend development and become an engineer with strong full-stack and AI/ML capabilities.\n\nHe is interested in:\n- Building complete software systems.\n- Exploring machine learning and deep learning.\n- Developing computer-vision applications.\n- Understanding Generative AI and LLM-based systems.\n- Exploring research problems and practical applications of AI.\n- Creating useful technologies that solve real-world problems.\n\nHis research specialization is not yet decided. He is currently exploring different areas of AI/ML to identify the field that best matches his interests.",
+        "id": "portfolio-16"
+    },
+    {
+        "section": "7. Contact and Online Presence",
+        "text": "Section: 7. Contact and Online Presence\n\n- Email: sonumagar787@gmail.com\n- Portfolio: https://sonutmagar.com.np\n- LinkedIn: https://www.linkedin.com/in/sonu-thapa-magar-b281b8275/\n- GitHub username: SonuThapaMagar",
+        "id": "portfolio-17"
+    },
+    {
+        "section": "8. Frequently Asked Questions",
+        "text": "Section: 8. Frequently Asked Questions\n\n**Who is Sonu Thapa Magar?**\n\nSonu is a frontend engineer from Nepal with over one year of professional software development experience. He is currently learning AI/ML and working toward becoming an engineer with full-stack and AI/ML capabilities.\n\n**What is Sonu's current AI/ML skill level?**\n\nSonu is currently learning and developing practical experience. He has used several machine learning and deep learning tools in coursework and projects, but should not be described as an AI/ML expert.\n\n**Which AI/ML areas interest Sonu?**\n\nComputer Vision, Generative AI, and Large Language Models. He is still exploring these areas and has not selected a specific research specialization.\n\n**What is Sonu's strongest reported machine learning result?**\n\nIn the ASL classification project, ResNet18 achieved 96.82% validation accuracy. The YOLO hand detector achieved 0.972 mAP@50.\n\n**What is the ASL project architecture?**",
+        "id": "portfolio-18"
+    },
+    {
+        "section": "8. Frequently Asked Questions",
+        "text": "Section: 8. Frequently Asked Questions\n\nYOLO first detects the hand and produces a bounding box. The cropped hand image is then passed to a CNN classifier to recognize the ASL digit or letter.\n\n**What is the WatchNext project?**\n\nWatchNext is a full-stack movie recommendation application using React, TypeScript, FastAPI, PostgreSQL, TF-IDF, and cosine similarity. Its deployed features work except for Explore.\n\n**Has Sonu completed professional full-stack work?**\n\nSonu completed a Full Stack Internship at UBA Solutions and has worked with backend integration and full-stack technologies in software projects. His professional role at Codeed Incorporated is Frontend Developer.\n\n**What is Sonu's long-term goal?**\n\nTo become an engineer who contributes to research, engineering, and innovation, and builds practical solutions to meaningful real-world problems.\n\n**How can someone contact Sonu?**",
+        "id": "portfolio-19"
+    },
+    {
+        "section": "8. Frequently Asked Questions",
+        "text": "Section: 8. Frequently Asked Questions\n\nThey can contact him at sonumagar787@gmail.com, through his portfolio at https://sonutmagar.com.np, or through his LinkedIn profile at https://www.linkedin.com/in/sonu-thapa-magar-b281b8275/.",
+        "id": "portfolio-20"
+    },
+    {
+        "section": "9. Chatbot Answering Rules",
+        "text": "Section: 9. Chatbot Answering Rules\n\nThe portfolio chatbot must follow these rules:",
+        "id": "portfolio-21"
+    },
+    {
+        "section": "9. Chatbot Answering Rules",
+        "text": "Section: 9. Chatbot Answering Rules\n\n1. Answer questions about Sonu using only information retrieved from the portfolio knowledge base. 2. Do not invent skills, experience, project features, achievements, metrics, education details, or personal information. 3. Do not describe Sonu as an expert in AI/ML. His current level is learning and developing practical experience. 4. Clearly distinguish professional experience from coursework, training, and personal projects. 5. Clearly distinguish object detection from image classification in the ASL project. 6. Do not hide or misrepresent the five-fold cross-validation limitation in the ASL project. 7. Do not claim model evaluation metrics for the housing pipeline because none are reported. 8. If the retrieved information does not answer a question, say that the information is not currently available in the portfolio knowledge base. 9. When a visitor asks for additional information or wants to connect, direct them to Sonu's email, portfolio, or",
+        "id": "portfolio-22"
+    },
+    {
+        "section": "9. Chatbot Answering Rules",
+        "text": "Section: 9. Chatbot Answering Rules\n\nLinkedIn profile. 10. Never guess an answer just to provide a response. Accuracy is more important than answering every question.",
+        "id": "portfolio-23"
+    }
+]
