@@ -5,6 +5,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
+import chatbotAvatar from "../assets/chatbot-avatar.png.png";
 
 function Chatbot() {
   // Controls whether the chatbot window is visible.
@@ -92,14 +93,45 @@ function Chatbot() {
 
   return (
     <>
-      {/* Chatbot floating button */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg transition hover:bg-blue-700"
-        aria-label={isOpen ? "Close chatbot" : "Open chatbot"}
-      >
-        {isOpen ? <X size={26} /> : <MessageCircle size={26} />}
-      </button>
+      {/* Floating chatbot widget */}
+      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+        {/* Greeting bubble */}
+        {!isOpen && (
+          <button
+            onClick={() => setIsOpen(true)}
+            className="rounded-xl border border-gray-200 bg-white px-5 py-4 text-sm text-gray-800 shadow-lg transition hover:shadow-xl"
+          >
+            Hi, how can I help you today?
+          </button>
+        )}
+
+        {/* Chatbot avatar */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="relative flex h-16 w-16 items-center justify-center transition hover:scale-105"
+          aria-label={isOpen ? "Close chatbot" : "Open chatbot"}
+        >
+          {isOpen ? (
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg">
+              <X size={26} />
+            </span>
+          ) : (
+            <img
+              src={chatbotAvatar}
+              alt="Chatbot assistant"
+              className="h-full w-full object-contain"
+            />
+          )}
+
+          {/* Thinking indicator */}
+          {isLoading && (
+            <span className="absolute right-0 top-0 flex h-4 w-4">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
+              <span className="relative h-4 w-4 rounded-full border-2 border-white bg-green-400" />
+            </span>
+          )}
+        </button>
+      </div>
 
       {/* Chat window placeholder */}
       {isOpen && (
@@ -108,7 +140,11 @@ function Chatbot() {
           <CardHeader className="flex flex-row items-center justify-between border-b border-gray-700 p-4">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600">
-                <Bot size={22} />
+                <img
+                  src={chatbotAvatar}
+                  alt="Chatbot assistant"
+                  className="h-full w-full rounded-full object-cover"
+                />
               </div>
 
               <div>
