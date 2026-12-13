@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import chatbotAvatar from "../assets/chatbot-avatar.png.png";
 
 function Chatbot() {
-  // Controls whether the chatbot window is visible.
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
