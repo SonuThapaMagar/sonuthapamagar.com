@@ -2,39 +2,86 @@
 @tailwind components;
 @tailwind utilities;
 
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-body{
-    background-color:rgb(23, 18, 18);
-    font-size: 24px;
-    color: white;
-    overflow-x: hidden;
-}
-.gradient-text{
-    -webkit-background-clip: text;
-    @apply bg-gradient-to-t from-blue-500 to-cyan-500 text-transparent;
+:root {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 9%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 9%;
+  --primary: 0 0% 13%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 0 0% 96%;
+  --secondary-foreground: 0 0% 13%;
+  --muted: 0 0% 96%;
+  --muted-foreground: 0 0% 45%;
+  --accent: 0 0% 96%;
+  --accent-foreground: 0 0% 13%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 90%;
+  --input: 0 0% 90%;
+  --ring: 0 0% 60%;
+  --radius: 0.625rem;
 }
 
-/* Container for the image and ellipses */
+.dark {
+  --background: 0 0% 9%;
+  --foreground: 0 0% 98%;
+  --card: 0 0% 13%;
+  --card-foreground: 0 0% 98%;
+  --popover: 0 0% 13%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 0 0% 92%;
+  --primary-foreground: 0 0% 13%;
+  --secondary: 0 0% 17%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 0 0% 17%;
+  --muted-foreground: 0 0% 65%;
+  --accent: 0 0% 17%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 62% 40%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 25%;
+  --input: 0 0% 25%;
+  --ring: 0 0% 60%;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: rgb(23, 18, 18);
+  font-size: 24px;
+  color: white;
+  overflow-x: hidden;
+}
+
+.gradient-text {
+  -webkit-background-clip: text;
+  @apply bg-gradient-to-t from-blue-500 to-cyan-500 text-transparent;
+}
+
 .relative {
   position: relative;
 }
+
 .container {
   max-width: 100%;
 }
 
 @media (max-width: 768px) {
-.container {
-  padding-left: 16px;
-  padding-right: 16px;
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
 }
-}
-  /* Custom blur and background transparency */
+
 nav {
-  background: rgba(12, 12, 12, 0.7); 
+  background: rgba(12, 12, 12, 0.7);
 }
 
 nav.backdrop-blur-md {

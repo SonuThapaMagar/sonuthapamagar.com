@@ -6,11 +6,12 @@ import React, { useState } from "react";
 import Navbar from "./components/Navbar";
 import Home from "./components/Home";
 import About from "./components/About";
-import Project from "./components/Project"; 
-import Achievement from "./components/Achievement"; 
+import Project from "./components/Project";
+import Achievement from "./components/Achievement";
 
 // Importing TwinklingStars
 import TwinklingStars from "./components/Animation";
+import Chatbot from "./components/Chatbot";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -26,21 +27,21 @@ function App() {
       <div className="relative z-10">
         {/* Navbar */}
         <Navbar />
-        {/* Hero Section */}
-        <Navbar />
+
         <div className="pt-20">
-        {/* Define Routes */}
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/projects" element={<Project />} />
-          <Route path="/achievement" element={<Achievement />} />
-        </Routes>
+          {/* Define Routes */}
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/projects" element={<Project />} />
+            <Route path="/achievement" element={<Achievement />} />
+          </Routes>
+          <Chatbot />
         </div>
       </div>
 
-       {/* Footer Section */}
-       <footer className=" text-gray-400 py-6 text-center">
+      {/* Footer Section */}
+      <footer className=" text-gray-400 py-6 text-center">
         <p className="text-sm">
           &copy;{new Date().getFullYear()} Sonu Thapa Magar. All rights
           reserved.
