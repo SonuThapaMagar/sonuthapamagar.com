@@ -2,24 +2,26 @@
 
 ## 1. About Me
 
-Sonu Thapa Magar is a frontend engineer from Nepal with professional experience building web applications using React, TypeScript, and modern frontend technologies. He has over one year of professional software development experience and is working toward becoming an engineer with expertise across full-stack development and Artificial Intelligence and Machine Learning.
+Sonu Thapa Magar is a frontend engineer from Nepal with professional experience building web applications using React, TypeScript, and modern frontend technologies. She has over one year of professional software development experience and is working toward becoming an engineer with expertise across full-stack development and Artificial Intelligence and Machine Learning.
 
-He completed a Bachelor of Information and Communication Technology (BICT) degree from Virinchi College, Nepal, affiliated with Asia e University, Malaysia, in August 2026. He graduated with a GPA of 3.72.
+She completed a Bachelor of Information and Communication Technology (BICT) degree from Virinchi College, Nepal, affiliated with Asia e University, Malaysia, in August 2026. She graduated with a GPA of 3.72.
 
-Sonu began his professional career in frontend development and gradually gained exposure to backend development and full-stack application workflows. Alongside his professional software development experience, he completed a six-month AI/ML training program, where he explored machine learning, deep learning, computer vision, and modern AI technologies.
+Sonu began her professional career in frontend development and gradually gained exposure to backend development and full-stack application workflows. Alongside her professional software development experience, she completed a six-month AI/ML training program, where she explored machine learning, deep learning, computer vision, and modern AI technologies.
 
-His current AI/ML interests include Computer Vision, Generative AI, and Large Language Models (LLMs). He is still learning and developing practical experience through coursework and projects. He has not yet decided on a specific research specialization and wants to explore different areas before choosing one.
+Her current AI/ML interests include Computer Vision, Generative AI, and Large Language Models (LLMs). She is still learning and developing practical experience through coursework and projects. She has not yet decided on a specific research specialization and wants to explore different areas before choosing one.
 
-His long-term ambition is to become an engineer who contributes to research, engineering, and innovation by exploring meaningful problems and developing practical solutions with real-world impact.
+Her long-term ambition is to become an engineer who contributes to research, engineering, and innovation by exploring meaningful problems and developing practical solutions with real-world impact.
 
 ## 2. Professional Experience
 
 ### Frontend Developer — Codeed Incorporated
+
 **August 2025 – Present**
 
 Sonu works as a Frontend Developer at Codeed Incorporated.
 
-His responsibilities and contributions include:
+Her responsibilities and contributions include:
+
 - Building and maintaining responsive UI components using React and TypeScript.
 - Developing dashboards, forms, listings, and other application workflows.
 - Integrating REST APIs using TanStack Query for data fetching and caching.
@@ -29,11 +31,13 @@ His responsibilities and contributions include:
 - Participating in debugging, code reviews, and UI optimization.
 
 ### Full Stack Intern — UBA Solutions
+
 **April 2025 – June 2025**
 
 Sonu completed a Full Stack Internship at UBA Solutions.
 
-During the internship, he:
+During the internship, she:
+
 - Built a web-based font exploration platform.
 - Implemented font customization and real-time preview features.
 - Integrated the Google Fonts API.
@@ -44,6 +48,7 @@ During the internship, he:
 ## 3. Technical Skills
 
 ### Frontend Development
+
 - React
 - Next.js
 - TypeScript
@@ -54,11 +59,13 @@ During the internship, he:
 - Shadcn UI
 
 ### State Management and Data Fetching
+
 - Redux Toolkit
 - TanStack Query
 - Zustand
 
 ### Backend and APIs
+
 - REST APIs
 - JSON
 - Python
@@ -66,7 +73,9 @@ During the internship, he:
 - Java Spring Boot
 
 ### AI and Machine Learning — Currently Learning
+
 Sonu is developing practical experience with the following technologies through coursework and projects:
+
 - Python
 - NumPy
 - Pandas
@@ -80,7 +89,8 @@ Sonu is developing practical experience with the following technologies through 
 - Google Colab
 - SQL
 
-His current learning interests include:
+Her current learning interests include:
+
 - Machine Learning
 - Deep Learning
 - Computer Vision
@@ -92,6 +102,7 @@ His current learning interests include:
 **Skill-level guidance:** These technologies represent tools Sonu has used or explored in learning and project work. They should not be described as expert-level or professional AI/ML proficiency.
 
 ### Developer Tools
+
 - Git
 - GitHub
 - Docker
@@ -100,6 +111,7 @@ His current learning interests include:
 - Google Colab
 
 ### Core Software Development Concepts
+
 - Responsive web design
 - Component-based architecture
 - API integration
@@ -121,6 +133,7 @@ WatchNext is a full-stack movie recommendation application designed to help user
 The recommendation engine uses TF-IDF to represent movie features and cosine similarity to identify movies with similar characteristics.
 
 **Technology stack:**
+
 - Frontend: React, TypeScript, Vite
 - Backend: Python, FastAPI
 - Database: PostgreSQL
@@ -142,6 +155,7 @@ It uses a two-stage pipeline:
 YOLO is responsible for hand detection, while the classification model is responsible for recognizing the sign.
 
 **Dataset:**
+
 - 2,515 classification images.
 - 36 classes: digits 0–9 and letters a–z.
 - 80/20 stratified training and validation split.
@@ -150,16 +164,17 @@ YOLO is responsible for hand detection, while the classification model is respon
 
 **Models compared:**
 
-| Model | Validation accuracy | Validation loss | Training time |
-|---|---:|---:|---:|
-| VGG16 | 90.26% | 0.3162 | 351.40 s |
-| ResNet18 | 96.82% | 0.0874 | 68.26 s |
-| AlexNet | 92.05% | 0.2705 | 865.84 s |
-| Custom CNN | 89.86% | 0.2806 | 398.51 s |
+| Model      | Validation accuracy | Validation loss | Training time |
+| ---------- | ------------------: | --------------: | ------------: |
+| VGG16      |              90.26% |          0.3162 |      351.40 s |
+| ResNet18   |              96.82% |          0.0874 |       68.26 s |
+| AlexNet    |              92.05% |          0.2705 |      865.84 s |
+| Custom CNN |              89.86% |          0.2806 |      398.51 s |
 
 ResNet18 achieved the best results among the compared classifiers, with 96.82% validation accuracy, 0.0874 validation loss, and 68.26 seconds of training time.
 
 **Custom CNN details:**
+
 - Three convolutional blocks with 32, 64, and 128 filters.
 - ReLU activation and max pooling.
 - Adaptive average pooling.
@@ -171,6 +186,7 @@ ResNet18 achieved the best results among the compared classifiers, with 96.82% v
 - Training accuracy: 85.83%.
 
 **YOLO hand-detection results:**
+
 - Precision: 0.959
 - Recall: 0.962
 - mAP@50: 0.972
@@ -191,6 +207,7 @@ The dataset contains 1,460 records and 81 columns. The target variable is SalePr
 The work included exploratory data analysis, feature engineering, preprocessing, and building a machine learning pipeline using scikit-learn.
 
 **Seven engineered features:**
+
 1. TotalSF — combines basement, first-floor, and second-floor area.
 2. TotalBathrooms — combines full and half bathrooms.
 3. TotalPorchSF — combines porch and deck areas.
@@ -200,6 +217,7 @@ The work included exploratory data analysis, feature engineering, preprocessing,
 7. TotalSFPerRoom — calculates total floor area per room.
 
 **Preprocessing and pipeline:**
+
 - Numerical missing values handled with median imputation.
 - Numerical features scaled using StandardScaler.
 - Categorical missing values handled with most-frequent imputation.
@@ -218,6 +236,7 @@ The pipeline helps maintain consistent preprocessing between training and testin
 The Library Management System is a Python console application developed using object-oriented programming principles.
 
 It allows a librarian to:
+
 - Add books.
 - Register students and faculty members.
 - Issue and return books.
@@ -229,6 +248,7 @@ It allows a librarian to:
 The system uses CSV files to persist books, members, and borrowing records after the application closes.
 
 **Object-oriented design:**
+
 - Book
 - Member (base class)
 - Student (inherits from Member)
@@ -248,25 +268,31 @@ This is a software engineering and Python programming project, rather than a mac
 Sonu has also contributed to the following web and software projects:
 
 ### Omnidesk
+
 A real-time messaging interface built with React, WebSockets, REST APIs, and Tailwind CSS. It supports live chat, instant updates, authentication, and messaging workflows.
 
 ### Veritas HR
+
 A recruitment platform built with React, TypeScript, Tailwind CSS, and Shadcn UI. It includes candidate-facing job listings, application workflows, form validation, and responsive UI components.
 
 ### MedFind
+
 A healthcare discovery platform built with Next.js, React, Tailwind CSS, and Vercel. It includes dynamic routing, search, filtering, and responsive layouts.
 
 ### Athletix
+
 A sports booking system built using Java Spring Boot, WebSockets, eSewa integration, and Tailwind CSS. It supports reservation workflows, payment integration, and real-time booking updates.
 
 ### CodeedLabs
+
 A course catalog and course detail interface built with React, TypeScript, and Tailwind CSS, featuring reusable components and responsive layouts.
 
 ## 6. Career Goals and Interests
 
 Sonu wants to grow beyond frontend development and become an engineer with strong full-stack and AI/ML capabilities.
 
-He is interested in:
+She is interested in:
+
 - Building complete software systems.
 - Exploring machine learning and deep learning.
 - Developing computer-vision applications.
@@ -274,7 +300,7 @@ He is interested in:
 - Exploring research problems and practical applications of AI.
 - Creating useful technologies that solve real-world problems.
 
-His research specialization is not yet decided. He is currently exploring different areas of AI/ML to identify the field that best matches his interests.
+Her research specialization is not yet decided. He is currently exploring different areas of AI/ML to identify the field that best matches her interests.
 
 ## 7. Contact and Online Presence
 
@@ -291,11 +317,11 @@ Sonu is a frontend engineer from Nepal with over one year of professional softwa
 
 **What is Sonu's current AI/ML skill level?**
 
-Sonu is currently learning and developing practical experience. He has used several machine learning and deep learning tools in coursework and projects, but should not be described as an AI/ML expert.
+Sonu is currently learning and developing practical experience. She has used several machine learning and deep learning tools in coursework and projects, but should not be described as an AI/ML expert.
 
 **Which AI/ML areas interest Sonu?**
 
-Computer Vision, Generative AI, and Large Language Models. He is still exploring these areas and has not selected a specific research specialization.
+Computer Vision, Generative AI, and Large Language Models. She is still exploring these areas and has not selected a specific research specialization.
 
 **What is Sonu's strongest reported machine learning result?**
 
@@ -311,7 +337,7 @@ WatchNext is a full-stack movie recommendation application using React, TypeScri
 
 **Has Sonu completed professional full-stack work?**
 
-Sonu completed a Full Stack Internship at UBA Solutions and has worked with backend integration and full-stack technologies in software projects. His professional role at Codeed Incorporated is Frontend Developer.
+Sonu completed a Full Stack Internship at UBA Solutions and has worked with backend integration and full-stack technologies in software projects. Her professional role at Codeed Incorporated is Frontend Developer.
 
 **What is Sonu's long-term goal?**
 
@@ -319,7 +345,7 @@ To become an engineer who contributes to research, engineering, and innovation, 
 
 **How can someone contact Sonu?**
 
-They can contact him at sonumagar787@gmail.com, through his portfolio at https://sonutmagar.com.np, or through his LinkedIn profile at https://www.linkedin.com/in/sonu-thapa-magar-b281b8275/.
+They can contact her at sonumagar787@gmail.com, through her portfolio at https://sonutmagar.com.np, or through her LinkedIn profile at https://www.linkedin.com/in/sonu-thapa-magar-b281b8275/.
 
 ## 9. Chatbot Answering Rules
 
@@ -327,7 +353,7 @@ The portfolio chatbot must follow these rules:
 
 1. Answer questions about Sonu using only information retrieved from the portfolio knowledge base.
 2. Do not invent skills, experience, project features, achievements, metrics, education details, or personal information.
-3. Do not describe Sonu as an expert in AI/ML. His current level is learning and developing practical experience.
+3. Do not describe Sonu as an expert in AI/ML. Her current level is learning and developing practical experience.
 4. Clearly distinguish professional experience from coursework, training, and personal projects.
 5. Clearly distinguish object detection from image classification in the ASL project.
 6. Do not hide or misrepresent the five-fold cross-validation limitation in the ASL project.
