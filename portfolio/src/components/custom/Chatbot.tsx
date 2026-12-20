@@ -7,6 +7,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 
 import chatbotAvatar from "../../../assets/chatbot-avatar.png.png";
+import { MarkdownMessage } from "./MarkdownMessage";
 
 // Defines the possible chatbot message roles.
 type ChatRole = "user" | "assistant";
@@ -209,13 +210,19 @@ function Chatbot() {
                     }`}
                   >
                     <div
-                      className={`max-w-[85%] rounded-xl p-3 text-sm ${
+                      className={`min-w-0 max-w-[85%] rounded-xl p-3 text-sm ${
                         message.role === "user"
                           ? "bg-blue-600 text-white"
                           : "bg-gray-800 text-gray-100"
                       }`}
                     >
-                      {message.content}
+                      {message.role === "assistant" ? (
+                        <MarkdownMessage content={message.content} />
+                      ) : (
+                        <p className="whitespace-pre-wrap break-words">
+                          {message.content}
+                        </p>
+                      )}
                     </div>
                   </div>
                 ))}

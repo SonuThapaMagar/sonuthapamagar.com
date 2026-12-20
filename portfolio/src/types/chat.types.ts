@@ -11,3 +11,9 @@ export interface ChatApiResponse {
   answer?: string;
   message?: string;
 }
+
+export interface RetrievedMatch {
+  section: string;
+  text: string;
+  score?: number;
+}

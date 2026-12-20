@@ -1,14 +1,16 @@
 import { GoogleGenAI } from "@google/genai";
+import { RetrievedMatch } from "../src/types/chat.types";
 
 // Gemini embedding model and Pinecone index both use 3,072 dimensions.
 const EMBEDDING_DIMENSION = 3072;
 
+// Initialize Gemini using the server-side API key.
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
 });
 
 // Convert a visitor's question into a vector.
-export async function embedQuery(text) {
+export async function embedQuery(text: string): Promise<number[]> {
   const response = await ai.models.embedContent({
     model: "gemini-embedding-001",
     contents: text,
@@ -31,7 +33,14 @@ export async function embedQuery(text) {
 const GENERATION_MODEL = process.env.GEMINI_MODEL;
 
 // Generate an answer using retrieved knowledge only.
-export async function generateAnswer(question, matches) {
+export async function generateAnswer(
+  question: string,
+  matches: RetrievedMatch[],
+): Promise<string> {
+  if (!GENERATION_MODEL) {
+    throw new Error("GEMINI_MODEL environment variable is missing.");
+  }
+
   const context = matches
     .map((match) => `Section: ${match.section}\n${match.text}`)
     .join("\n\n");
@@ -48,6 +57,10 @@ STRICT RULES:
    or visit https://sonutmagar.com.np."
 4. Do not invent experience, skills, achievements, or project details.
 5. Keep answers friendly, clear, and concise.
+6. Format answers using standard Markdown.
+7. Use proper headings, bold text, and bullet lists when appropriate.
+8. Never escape Markdown characters such as *, #, or [].
+9. Keep links in standard Markdown format.
 
 KNOWLEDGE CONTEXT:
 ${context}
@@ -63,5 +76,11 @@ ${question}
     contents: prompt,
   });
 
-  return response.text;
+  const answer = response.text;
+
+  if (!answer?.trim()) {
+    throw new Error("Gemini returned an empty response.");
+  }
+
+  return answer.trim();
 }

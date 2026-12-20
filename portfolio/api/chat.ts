@@ -5,7 +5,16 @@ import { searchKnowledge } from "../lib/pinecone.js";
 const FALLBACK_ANSWER =
   "I don't have that information right now. You can contact Sonu at sonumagar787@gmail.com or visit https://sonutmagar.com.np.";
 
-export async function POST(request) {
+interface ChatRequestBody {
+  question: string;
+}
+
+interface ChatError extends Error {
+  status?: number;
+  code?: number | string;
+}
+
+export async function POST(request: Request): Promise<Response> {
   // 1. Identify the visitor.
   const forwardedFor = request.headers.get("x-forwarded-for");
   const visitorIP = forwardedFor?.split(",")[0]?.trim();
@@ -39,9 +48,23 @@ export async function POST(request) {
       );
     }
 
-    // 3. Read and validate the visitor's question.
-    const body = await request.json();
-    const question = body.question;
+    // 3. Read and validate the request body.
+    const body: unknown = await request.json();
+
+    if (typeof body !== "object" || body === null || !("question" in body)) {
+      return Response.json(
+        {
+          success: false,
+          message: "Please provide a valid question.",
+        },
+        {
+          status: 400,
+          headers: rateLimitHeaders,
+        },
+      );
+    }
+
+    const { question } = body as ChatRequestBody;
 
     if (
       typeof question !== "string" ||
@@ -60,13 +83,15 @@ export async function POST(request) {
       );
     }
 
+    const trimmedQuestion = question.trim();
+
     // 4. Convert the question into a Gemini embedding.
-    const embedding = await embedQuery(question.trim());
+    const embedding = await embedQuery(trimmedQuestion);
 
     // 5. Retrieve relevant knowledge from Pinecone.
     const matches = await searchKnowledge(embedding);
 
-    // 6. If nothing was retrieved, return the fallback.
+    // 6. Return fallback if nothing was retrieved.
     if (matches.length === 0) {
       return Response.json(
         {
@@ -78,7 +103,7 @@ export async function POST(request) {
     }
 
     // 7. Generate an answer using retrieved knowledge only.
-    const answer = await generateAnswer(question.trim(), matches);
+    const answer = await generateAnswer(trimmedQuestion, matches);
 
     return Response.json(
       {
@@ -87,9 +112,11 @@ export async function POST(request) {
       },
       { headers: rateLimitHeaders },
     );
-  } catch (error) {
+  } catch (error: unknown) {
+    const apiError = error as ChatError;
+
     // Handle Gemini free-tier quota errors.
-    if (error.status === 429 || error.code === 429) {
+    if (apiError.status === 429 || apiError.code === 429) {
       return Response.json(
         {
           success: false,
@@ -99,7 +126,7 @@ export async function POST(request) {
       );
     }
 
-    // Log technical details on the server, not in the browser.
+    // Log technical details on the server.
     console.error("Chat API error:", error);
 
     return Response.json(
