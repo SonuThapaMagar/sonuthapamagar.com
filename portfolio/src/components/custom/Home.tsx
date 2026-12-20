@@ -1,6 +1,6 @@
 import React from "react";
-import Profile from "../assets/sonu.png";
-import ProfileImg from "../assets/sonu1.jpg";
+import Profile from "../../../assets/sonu.png";
+import ProfileImg from "../../../assets/sonu1.jpg";
 
 import { FaLinkedin, FaGithub, FaInstagram, FaFacebook } from "react-icons/fa";
 
@@ -133,7 +133,6 @@ const Home = () => {
           </div>
         </div>
       </div>
-
     </main>
   );
 };

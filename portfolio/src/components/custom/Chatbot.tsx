@@ -1,19 +1,40 @@
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle, X, Bot, Send } from "lucide-react";
+import { MessageCircle, X, Send } from "lucide-react";
 
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
-import chatbotAvatar from "../assets/chatbot-avatar.png.png";
+
+import chatbotAvatar from "../../../assets/chatbot-avatar.png.png";
+
+// Defines the possible chatbot message roles.
+type ChatRole = "user" | "assistant";
+
+// Defines the structure of a chat message.
+interface ChatMessage {
+  id: number;
+  role: ChatRole;
+  content: string;
+}
+
+// Defines the expected response from our chat API.
+interface ChatApiResponse {
+  success: boolean;
+  answer?: string;
+  message?: string;
+}
 
 function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const messagesEndRef = useRef(null);
 
-  const [messages, setMessages] = useState([
+  // Ref points to the bottom of the chat message area.
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+
+  // TypeScript now knows this state contains ChatMessage objects.
+  const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 1,
       role: "assistant",
@@ -57,24 +78,32 @@ function Chatbot() {
         body: JSON.stringify({ question }),
       });
 
-      const data = await response.json();
+      // Describe the expected response shape to TypeScript.
+      const data = (await response.json()) as ChatApiResponse;
 
       // Handle unsuccessful API responses.
-      if (!response.ok || !data.success) {
+      if (!response.ok || !data.success || !data.answer) {
         throw new Error(data.message || "Unable to get a response.");
       }
 
+      const answer = data.answer;
       // Display the chatbot's answer.
       setMessages((prevMessages) => [
         ...prevMessages,
         {
           id: Date.now(),
           role: "assistant",
-          content: data.answer,
+          content: answer,
         },
       ]);
-    } catch (error) {
+    } catch (error: unknown) {
       console.error("Chatbot error:", error);
+
+      // Safely handle unknown error types.
+      const errorMessage =
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.";
 
       // Display a friendly error message.
       setMessages((prevMessages) => [
@@ -82,7 +111,7 @@ function Chatbot() {
         {
           id: Date.now(),
           role: "assistant",
-          content: error.message || "Something went wrong. Please try again.",
+          content: errorMessage,
         },
       ]);
     } finally {
@@ -97,6 +126,7 @@ function Chatbot() {
         {/* Greeting bubble */}
         {!isOpen && (
           <button
+            type="button"
             onClick={() => setIsOpen(true)}
             className="rounded-xl border border-gray-200 bg-white px-5 py-4 text-sm text-gray-800 shadow-lg transition hover:shadow-xl"
           >
@@ -106,9 +136,11 @@ function Chatbot() {
 
         {/* Chatbot avatar */}
         <button
+          type="button"
           onClick={() => setIsOpen(!isOpen)}
           className="relative flex h-16 w-16 items-center justify-center transition hover:scale-105"
           aria-label={isOpen ? "Close chatbot" : "Open chatbot"}
+          aria-expanded={isOpen}
         >
           {isOpen ? (
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg">
@@ -132,7 +164,7 @@ function Chatbot() {
         </button>
       </div>
 
-      {/* Chat window placeholder */}
+      {/* Chat window */}
       {isOpen && (
         <Card className="fixed bottom-24 right-6 z-50 flex h-[500px] w-[350px] flex-col overflow-hidden border-gray-700 bg-[#171212] text-white shadow-2xl">
           {/* Header */}
@@ -187,6 +219,7 @@ function Chatbot() {
                     </div>
                   </div>
                 ))}
+
                 {isLoading && (
                   <div className="flex justify-start">
                     <div className="rounded-xl bg-gray-800 px-3 py-2 text-sm text-gray-300">
@@ -195,6 +228,7 @@ function Chatbot() {
                   </div>
                 )}
               </div>
+
               <div ref={messagesEndRef} />
             </ScrollArea>
           </CardContent>
@@ -204,10 +238,10 @@ function Chatbot() {
             <input
               type="text"
               value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
+              onChange={(event) => setInput(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                  event.preventDefault();
                   handleSendMessage();
                 }
               }}

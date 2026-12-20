@@ -1,21 +1,17 @@
-// src/App.jsx
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import React, { useState } from "react";
 
 // Import Components
-import Navbar from "./components/Navbar";
-import Home from "./components/Home";
-import About from "./components/About";
-import Project from "./components/Project";
-import Achievement from "./components/Achievement";
+import Navbar from "./components/custom/Navbar";
+import Home from "./components/custom/Home";
+import About from "./components/custom/About";
+import Project from "./components/custom/Project";
+import Achievement from "./components/custom/Achievement";
 
 // Importing TwinklingStars
-import TwinklingStars from "./components/Animation";
-import Chatbot from "./components/Chatbot";
+import TwinklingStars from "./components/custom/Animation";
+import Chatbot from "./components/custom/Chatbot";
 
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
     <Router basename="/">
       {/* Background stars */}

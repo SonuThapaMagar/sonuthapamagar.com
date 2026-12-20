@@ -1,14 +1,15 @@
 import React from "react";
 import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 
-import portfolioImg from "../assets/portfolio.png";
-import weatherImg from "../assets/weather.png";
-import zestImg from "../assets/zest.png";
-import rideImg from "../assets/ride.png";
-import movieImg from "../assets/Movie recommendation system.png";
+import portfolioImg from "../../../assets/portfolio.png";
+import weatherImg from "../../../assets/weather.png";
+import zestImg from "../../../assets/zest.png";
+import rideImg from "../../../assets/ride.png";
+import movieImg from "../../../assets/Movie recommendation system.png";
+import type { ProjectItem } from "@/types/project.types";
 
 //Web development projects
-const webProjects = [
+const webProjects: ProjectItem[] = [
   {
     id: 1,
     title: "Personal Portfolio",
@@ -44,7 +45,7 @@ const webProjects = [
 ];
 
 // AI/ML projects
-const aiMlProjects = [
+const aiMlProjects: ProjectItem[] = [
   {
     id: 1,
     title: "Movie Recommendation System",
@@ -57,7 +58,7 @@ const aiMlProjects = [
 
 const Project = () => {
   // Reusable function to render project cards
-  const renderProjects = (projectList) =>
+  const renderProjects = (projectList: ProjectItem[]) =>
     projectList.map((project) => (
       <div
         key={project.id}

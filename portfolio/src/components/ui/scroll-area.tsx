@@ -1,8 +1,12 @@
-import * as React from "react";
+import type { ComponentProps } from "react";
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
+
 import { cn } from "@/lib/utils";
 
-function ScrollArea({ className, children, ...props }) {
+type ScrollAreaProps = ComponentProps<typeof ScrollAreaPrimitive.Root>;
+type ScrollBarProps = ComponentProps<typeof ScrollAreaPrimitive.Scrollbar>;
+
+function ScrollArea({ className, children, ...props }: ScrollAreaProps) {
   return (
     <ScrollAreaPrimitive.Root
       className={cn("relative overflow-hidden", className)}
@@ -18,7 +22,11 @@ function ScrollArea({ className, children, ...props }) {
   );
 }
 
-function ScrollBar({ className, orientation = "vertical", ...props }) {
+function ScrollBar({
+  className,
+  orientation = "vertical",
+  ...props
+}: ScrollBarProps) {
   return (
     <ScrollAreaPrimitive.Scrollbar
       orientation={orientation}
