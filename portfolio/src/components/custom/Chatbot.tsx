@@ -1,30 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle, X, Send } from "lucide-react";
-
+import { X, Send } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
-
 import chatbotAvatar from "../../../assets/chatbot-avatar.png.png";
 import { MarkdownMessage } from "./MarkdownMessage";
-
-// Defines the possible chatbot message roles.
-type ChatRole = "user" | "assistant";
-
-// Defines the structure of a chat message.
-interface ChatMessage {
-  id: number;
-  role: ChatRole;
-  content: string;
-}
-
-// Defines the expected response from our chat API.
-interface ChatApiResponse {
-  success: boolean;
-  answer?: string;
-  message?: string;
-}
+import type { ChatApiResponse, ChatMessage } from "@/types/chat.types";
+import { STARTER_QUESTIONS } from "@/constants/chat.constant";
 
 function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -40,7 +22,7 @@ function Chatbot() {
       id: 1,
       role: "assistant",
       content:
-        "Hi! 👋 I'm Sonu's portfolio assistant. Ask me about his skills, projects, and experience.",
+        "Hi! 👋 I'm Sonu's portfolio assistant. Ask me about her skills, projects, and experience.",
     },
   ]);
 
@@ -50,8 +32,8 @@ function Chatbot() {
     });
   }, [messages, isLoading]);
 
-  const handleSendMessage = async () => {
-    const question = input.trim();
+  const handleSendMessage = async (text?: string) => {
+    const question = (text ?? input).trim();
 
     // Prevent empty messages and duplicate requests.
     if (!question || isLoading) return;
@@ -227,6 +209,22 @@ function Chatbot() {
                   </div>
                 ))}
 
+                {/* Starter questions */}
+                {messages.length === 1 && !isLoading && (
+                  <div className="flex flex-wrap gap-2">
+                    {STARTER_QUESTIONS.map((question) => (
+                      <button
+                        key={question}
+                        type="button"
+                        onClick={() => handleSendMessage(question)}
+                        className="rounded-full border border-blue-500/50 px-3 py-1.5 text-left text-xs text-blue-300 transition hover:bg-blue-600/20"
+                      >
+                        {question}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
                 {isLoading && (
                   <div className="flex justify-start">
                     <div className="rounded-xl bg-gray-800 px-3 py-2 text-sm text-gray-300">
@@ -260,7 +258,7 @@ function Chatbot() {
             <Button
               size="icon"
               disabled={isLoading || !input.trim()}
-              onClick={handleSendMessage}
+              onClick={() => handleSendMessage()}
               className="h-10 w-10 shrink-0 bg-blue-600 text-white hover:bg-blue-700"
               aria-label="Send message"
             >

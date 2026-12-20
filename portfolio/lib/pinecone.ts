@@ -1,13 +1,7 @@
 import { Pinecone } from "@pinecone-database/pinecone";
+import type { RetrievedMatch } from "../src/types/chat.types";
 
 const INDEX_NAME = "portfolio-knowledge";
-
-// Define the structure returned to the Gemini service.
-export interface RetrievedMatch {
-  text: string;
-  section: string;
-  score?: number;
-}
 
 // Connect to Pinecone using the server-side API key.
 const pineconeApiKey = process.env.PINECONE_API_KEY;
