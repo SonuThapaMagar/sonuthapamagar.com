@@ -1,5 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
-import { RetrievedMatch } from "../src/types/chat.types";
+import type { RetrievedMatch } from "../src/types/chat.types";
 
 // Gemini embedding model and Pinecone index both use 3,072 dimensions.
 const EMBEDDING_DIMENSION = 3072;
