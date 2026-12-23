@@ -4,32 +4,34 @@
 
 :root {
   /* Backgrounds */
-  --background: 150 20% 4%;
-  --card: 150 18% 8%;
-  --popover: 150 18% 8%;
+  --background: 230 33% 7%;
+  --card: 229 29% 11%;
+  --popover: 229 29% 11%;
 
   /* Text */
-  --foreground: 210 20% 98%;
-  --card-foreground: 210 20% 98%;
-  --muted-foreground: 215 14% 65%;
+  --foreground: 225 31% 95%;
+  --card-foreground: 225 31% 95%;
+  --popover-foreground: 225 31% 95%;
+  --muted-foreground: 226 18% 70%;
 
   /* Brand */
-  --primary: 158 64% 42%;
-  --primary-foreground: 150 30% 5%;
+  --primary: 231 90% 76%;
+  --primary-foreground: 230 35% 10%;
 
   /* Secondary surfaces */
-  --secondary: 150 15% 12%;
-  --secondary-foreground: 210 20% 90%;
-  --muted: 150 15% 12%;
+  --secondary: 229 25% 15%;
+  --secondary-foreground: 225 25% 88%;
+  --muted: 229 25% 15%;
 
   /* Accents */
-  --accent: 158 45% 15%;
-  --accent-foreground: 150 65% 80%;
+  --accent: 250 35% 18%;
+  --accent-foreground: 250 90% 85%;
+  --star: 43 90% 68%;
 
   /* UI */
-  --border: 150 12% 18%;
-  --input: 150 12% 18%;
-  --ring: 158 64% 42%;
+  --border: 229 22% 21%;
+  --input: 229 22% 21%;
+  --ring: 231 90% 76%;
 
   --destructive: 0 72% 51%;
   --destructive-foreground: 0 0% 98%;
@@ -42,6 +44,7 @@
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
 }
@@ -63,6 +66,42 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Twinkling stars */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  animation: twinkle 5s ease-in-out infinite;
+}
+
+body::before {
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 140px 170px, #cdd4ff, transparent),
+    radial-gradient(1.5px 1.5px at 210px 80px, #fff, transparent);
+  background-size: 260px 260px;
+  opacity: 0.6;
+}
+
+body::after {
+  background-image:
+    radial-gradient(1.5px 1.5px at 90px 120px, hsl(var(--star)), transparent),
+    radial-gradient(1px 1px at 310px 260px, #fff, transparent);
+  background-size: 390px 390px;
+  opacity: 0.5;
+  animation-duration: 7s;
+  animation-delay: -3s;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.15;
+  }
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -79,6 +118,11 @@ textarea {
   font: inherit;
 }
 
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+
 ::selection {
   background-color: hsl(var(--primary) / 0.3);
   color: white;
@@ -91,8 +135,7 @@ textarea {
 }
 
 .gradient-text {
-  color: #a7bfa9;
-  background: none;
+  color: hsl(var(--primary));
 }
 
 @media (prefers-reduced-motion: reduce) {
