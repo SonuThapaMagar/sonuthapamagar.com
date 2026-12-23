@@ -95,7 +95,7 @@ const interests = [
 
 const About = () => {
   return (
-    <main className="container mx-auto px-6 pb-24 pt-12 text-white">
+    <main className="container mx-auto px-10 pb-24 pt-12 text-white">
       {/* Page Introduction */}
       <section className="mb-20">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-400">

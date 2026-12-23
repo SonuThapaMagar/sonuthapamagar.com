@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { X, Send } from "lucide-react";
+import { X, Send, Sparkles } from "lucide-react";
+
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
+
 import chatbotAvatar from "../../../assets/chatbot-avatar.png.png";
 import { MarkdownMessage } from "./MarkdownMessage";
+
 import type { ChatApiResponse, ChatMessage } from "@/types/chat.types";
 import { STARTER_QUESTIONS } from "@/constants/chat.constant";
 
@@ -13,10 +16,8 @@ function Chatbot() {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  // Ref points to the bottom of the chat message area.
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
-  // TypeScript now knows this state contains ChatMessage objects.
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 1,
@@ -35,10 +36,8 @@ function Chatbot() {
   const handleSendMessage = async (text?: string) => {
     const question = (text ?? input).trim();
 
-    // Prevent empty messages and duplicate requests.
     if (!question || isLoading) return;
 
-    // Display the visitor's message immediately.
     setMessages((prevMessages) => [
       ...prevMessages,
       {
@@ -52,7 +51,6 @@ function Chatbot() {
     setIsLoading(true);
 
     try {
-      // Send the question to our backend.
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: {
@@ -61,16 +59,12 @@ function Chatbot() {
         body: JSON.stringify({ question }),
       });
 
-      // Describe the expected response shape to TypeScript.
       const data = (await response.json()) as ChatApiResponse;
 
-      // Handle unsuccessful API responses.
       if (!response.ok || !data.success || !data.answer) {
         throw new Error(data.message || "Unable to get a response.");
       }
-
       const answer = data.answer;
-      // Display the chatbot's answer.
       setMessages((prevMessages) => [
         ...prevMessages,
         {
@@ -82,13 +76,11 @@ function Chatbot() {
     } catch (error: unknown) {
       console.error("Chatbot error:", error);
 
-      // Safely handle unknown error types.
       const errorMessage =
         error instanceof Error
           ? error.message
           : "Something went wrong. Please try again.";
 
-      // Display a friendly error message.
       setMessages((prevMessages) => [
         ...prevMessages,
         {
@@ -104,44 +96,46 @@ function Chatbot() {
 
   return (
     <>
-      {/* Floating chatbot widget */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
-        {/* Greeting bubble */}
+      {/* Floating chatbot launcher */}
+      <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
         {!isOpen && (
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="rounded-xl border border-gray-200 bg-white px-5 py-4 text-sm text-gray-800 shadow-lg transition hover:shadow-xl"
+            className="animate-in fade-in slide-in-from-bottom-2 rounded-2xl border border-white/10 bg-[#1c2029] px-4 py-3 text-left text-sm text-gray-200 shadow-xl transition-all hover:border-cyan-400/40 hover:bg-[#252b37]"
           >
-            Hi, how can I help you today?
+            <span className="block font-medium text-white">
+              Have a question?
+            </span>
+            <span className="mt-1 block text-xs text-gray-400">
+              Chat with my portfolio assistant
+            </span>
           </button>
         )}
 
-        {/* Chatbot avatar */}
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="relative flex h-16 w-16 items-center justify-center transition hover:scale-105"
           aria-label={isOpen ? "Close chatbot" : "Open chatbot"}
           aria-expanded={isOpen}
+          className="relative flex h-16 w-16 items-center justify-center rounded-full bg-transparent transition-transform duration-300 hover:scale-110"
         >
           {isOpen ? (
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-transparent text-gray-200 transition-colors hover:bg-white/10">
               <X size={26} />
             </span>
           ) : (
             <img
               src={chatbotAvatar}
-              alt="Chatbot assistant"
-              className="h-full w-full object-contain"
+              alt="Portfolio assistant"
+              className="h-full w-full rounded-full bg-transparent object-contain drop-shadow-xl"
             />
           )}
 
-          {/* Thinking indicator */}
           {isLoading && (
             <span className="absolute right-0 top-0 flex h-4 w-4">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-              <span className="relative h-4 w-4 rounded-full border-2 border-white bg-green-400" />
+              <span className="relative h-4 w-4 rounded-full border-2 border-[#171212] bg-green-400" />
             </span>
           )}
         </button>
@@ -149,23 +143,29 @@ function Chatbot() {
 
       {/* Chat window */}
       {isOpen && (
-        <Card className="fixed bottom-24 right-6 z-50 flex h-[500px] w-[350px] flex-col overflow-hidden border-gray-700 bg-[#171212] text-white shadow-2xl">
-          {/* Header */}
-          <CardHeader className="flex flex-row items-center justify-between border-b border-gray-700 p-4">
+        <Card className="fixed bottom-24 right-4 z-50 flex h-[min(580px,calc(100dvh-8rem))] w-[calc(100vw-2rem)] max-w-[390px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#11151d] text-white shadow-[0_20px_70px_rgba(0,0,0,0.5)] sm:right-6">
+          {/* Chat header */}
+          <CardHeader className="flex flex-row items-center justify-between border-b border-white/10 bg-[#171c26] px-4 py-3.5">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600">
+              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#252b37]">
                 <img
                   src={chatbotAvatar}
-                  alt="Chatbot assistant"
-                  className="h-full w-full rounded-full object-cover"
+                  alt="Portfolio assistant"
+                  className="h-full w-full rounded-full object-contain"
                 />
+
+                <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#171c26] bg-green-400" />
               </div>
 
               <div>
-                <CardTitle className="text-base text-white">
-                  Chat with Sonu
+                <CardTitle className="text-sm font-semibold text-white">
+                  Sonu's Portfolio Assistant
                 </CardTitle>
-                <p className="text-xs text-green-400">Ask me about my work</p>
+
+                <p className="mt-1 flex items-center gap-1.5 text-xs text-gray-400">
+                  <Sparkles size={12} className="text-cyan-400" />
+                  Ask about my work and experience
+                </p>
               </div>
             </div>
 
@@ -174,28 +174,38 @@ function Chatbot() {
               size="icon"
               onClick={() => setIsOpen(false)}
               aria-label="Close chatbot"
-              className="text-gray-300 hover:text-white"
+              className="h-8 w-8 rounded-lg text-gray-400 hover:bg-white/5 hover:text-white"
             >
-              <X size={20} />
+              <X size={18} />
             </Button>
           </CardHeader>
 
-          {/* Message area */}
+          {/* Messages */}
           <CardContent className="min-h-0 flex-1 p-0">
-            <ScrollArea className="h-full px-4 py-4">
-              <div className="space-y-4">
+            <ScrollArea className="h-full">
+              <div className="space-y-5 py-5">
                 {messages.map((message) => (
                   <div
                     key={message.id}
-                    className={`flex ${
+                    className={`flex items-end gap-2 ${
                       message.role === "user" ? "justify-end" : "justify-start"
                     }`}
                   >
+                    {/* Assistant avatar - left side */}
+                    {message.role === "assistant" && (
+                      <img
+                        src={chatbotAvatar}
+                        alt="Assistant"
+                        className="h-7 w-7 shrink-0 rounded-full object-contain"
+                      />
+                    )}
+
+                    {/* Message bubble */}
                     <div
-                      className={`min-w-0 max-w-[85%] rounded-xl p-3 text-sm ${
+                      className={`min-w-0 max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-6 ${
                         message.role === "user"
-                          ? "bg-blue-600 text-white"
-                          : "bg-gray-800 text-gray-100"
+                          ? "rounded-br-md bg-cyan-500 text-[#07111a]"
+                          : "rounded-bl-md border border-white/[0.06] bg-[#1d2430] text-gray-200"
                       }`}
                     >
                       {message.role === "assistant" ? (
@@ -206,29 +216,48 @@ function Chatbot() {
                         </p>
                       )}
                     </div>
+
+                    {/* User avatar - right side */}
+                    {message.role === "user" && (
+                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-semibold text-gray-300">
+                        You
+                      </div>
+                    )}
                   </div>
                 ))}
 
-                {/* Starter questions */}
+                {/* Suggested questions */}
                 {messages.length === 1 && !isLoading && (
-                  <div className="flex flex-wrap gap-2">
-                    {STARTER_QUESTIONS.map((question) => (
-                      <button
-                        key={question}
-                        type="button"
-                        onClick={() => handleSendMessage(question)}
-                        className="rounded-full border border-blue-500/50 px-3 py-1.5 text-left text-xs text-blue-300 transition hover:bg-blue-600/20"
-                      >
-                        {question}
-                      </button>
-                    ))}
+                  <div className="space-y-3">
+                    <p className="text-xs font-medium text-gray-500">
+                      Suggested questions
+                    </p>
+
+                    <div className="flex flex-col items-start gap-2">
+                      {STARTER_QUESTIONS.map((question) => (
+                        <button
+                          key={question}
+                          type="button"
+                          onClick={() => handleSendMessage(question)}
+                          className="rounded-xl border border-white/10 bg-[#171c26] px-3 py-2 text-left text-xs text-gray-300 transition-colors hover:border-cyan-400/40 hover:bg-cyan-400/5 hover:text-cyan-300"
+                        >
+                          {question}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 )}
 
+                {/* Typing indicator */}
                 {isLoading && (
                   <div className="flex justify-start">
-                    <div className="rounded-xl bg-gray-800 px-3 py-2 text-sm text-gray-300">
-                      Thinking...
+                    <div className="flex items-center gap-2 rounded-2xl rounded-bl-md border border-white/[0.06] bg-[#1d2430] px-4 py-3">
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-400 [animation-delay:-0.3s]" />
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-400 [animation-delay:-0.15s]" />
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-400" />
+                      <span className="ml-1 text-xs text-gray-400">
+                        Thinking
+                      </span>
                     </div>
                   </div>
                 )}
@@ -238,32 +267,40 @@ function Chatbot() {
             </ScrollArea>
           </CardContent>
 
-          {/* Message input area */}
-          <div className="flex items-center gap-2 border-t border-gray-700 p-3">
-            <input
-              type="text"
-              value={input}
-              onChange={(event) => setInput(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                  event.preventDefault();
-                  handleSendMessage();
-                }
-              }}
-              disabled={isLoading}
-              placeholder="Ask me something..."
-              className="h-10 flex-1 rounded-lg border border-gray-700 bg-gray-800 px-3 text-sm text-white outline-none placeholder:text-gray-400 focus:border-blue-500"
-            />
+          {/* Input area */}
+          <div className="border-t border-white/10 bg-[#171c26] p-3">
+            <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#11151d] p-1.5 transition-colors focus-within:border-cyan-400/50">
+              <input
+                type="text"
+                value={input}
+                onChange={(event) => setInput(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    event.preventDefault();
+                    handleSendMessage();
+                  }
+                }}
+                disabled={isLoading}
+                maxLength={1000}
+                placeholder="Ask me something..."
+                aria-label="Type your message"
+                className="h-9 min-w-0 flex-1 bg-transparent px-2 text-sm text-white outline-none placeholder:text-gray-500 disabled:opacity-50"
+              />
 
-            <Button
-              size="icon"
-              disabled={isLoading || !input.trim()}
-              onClick={() => handleSendMessage()}
-              className="h-10 w-10 shrink-0 bg-blue-600 text-white hover:bg-blue-700"
-              aria-label="Send message"
-            >
-              <Send size={18} />
-            </Button>
+              <Button
+                size="icon"
+                disabled={isLoading || !input.trim()}
+                onClick={() => handleSendMessage()}
+                aria-label="Send message"
+                className="h-9 w-9 shrink-0 rounded-lg bg-cyan-500 text-[#07111a] transition-colors hover:bg-cyan-400 disabled:bg-gray-700 disabled:text-gray-500"
+              >
+                <Send size={17} />
+              </Button>
+            </div>
+
+            <p className="mt-2 text-center text-[10px] text-gray-500">
+              Portfolio assistant · Answers based on Sonu's information
+            </p>
           </div>
         </Card>
       )}

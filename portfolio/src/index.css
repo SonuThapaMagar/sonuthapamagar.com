@@ -3,25 +3,36 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  /* Backgrounds */
+  --background: 150 20% 4%;
+  --card: 150 18% 8%;
+  --popover: 150 18% 8%;
 
-  --background: 220 20% 7%;
-  --foreground: 210 20% 96%;
+  /* Text */
+  --foreground: 210 20% 98%;
+  --card-foreground: 210 20% 98%;
+  --muted-foreground: 215 14% 65%;
 
-  --card: 220 18% 11%;
-  --card-foreground: 210 20% 96%;
+  /* Brand */
+  --primary: 158 64% 42%;
+  --primary-foreground: 150 30% 5%;
 
-  --primary: 199 89% 60%;
-  --primary-foreground: 220 20% 7%;
+  /* Secondary surfaces */
+  --secondary: 150 15% 12%;
+  --secondary-foreground: 210 20% 90%;
+  --muted: 150 15% 12%;
 
-  --secondary: 220 15% 16%;
-  --secondary-foreground: 210 20% 96%;
+  /* Accents */
+  --accent: 158 45% 15%;
+  --accent-foreground: 150 65% 80%;
 
-  --muted: 220 15% 16%;
-  --muted-foreground: 215 12% 67%;
+  /* UI */
+  --border: 150 12% 18%;
+  --input: 150 12% 18%;
+  --ring: 158 64% 42%;
 
-  --border: 220 13% 20%;
-  --ring: 199 89% 60%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 98%;
 
   --radius: 0.75rem;
 }
@@ -80,7 +91,8 @@ textarea {
 }
 
 .gradient-text {
-  @apply bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent;
+  color: #a7bfa9;
+  background: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

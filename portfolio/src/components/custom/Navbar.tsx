@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { FaFileDownload, FaTimes } from "react-icons/fa";
 import { CiMenuFries } from "react-icons/ci";
 import { navItems } from "@/constants/navItems.constant";
@@ -9,12 +9,12 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
-  // Close mobile menu whenever the route changes.
+  // Close mobile menu whenever the URL changes.
   useEffect(() => {
     setMenuOpen(false);
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
-  // Add a subtle navbar background after scrolling.
+  // Add background styling after scrolling.
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
@@ -22,17 +22,31 @@ const Navbar = () => {
 
     handleScroll();
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
-  const linkStyles = ({ isActive }: { isActive: boolean }) =>
-    `relative py-2 text-sm font-medium transition-colors duration-200 ${
-      isActive ? "text-cyan-400" : "text-gray-300 hover:text-white"
-    }`;
+  // Scroll to a homepage section after navigation.
+  useEffect(() => {
+    if (location.pathname !== "/" || !location.hash) return;
+
+    const sectionId = location.hash.slice(1);
+
+    requestAnimationFrame(() => {
+      document.getElementById(sectionId)?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+  }, [location.pathname, location.hash]);
+
+  const linkStyles =
+    "relative py-2 text-sm font-medium text-gray-300 transition-colors duration-200 hover:text-cyan-400";
 
   return (
     <header
@@ -48,7 +62,7 @@ const Navbar = () => {
       >
         {/* Logo */}
         <Link
-          to="/"
+          to="/#home"
           className="text-2xl font-bold tracking-tight text-white transition hover:text-cyan-400"
           aria-label="Sonu Thapa Magar - Home"
         >
@@ -58,22 +72,15 @@ const Navbar = () => {
         {/* Desktop navigation */}
         <div className="hidden items-center gap-8 lg:flex">
           {navItems.map((item) => (
-            <NavLink
-              key={item.path}
+            <Link
+              key={item.label}
               to={item.path}
-              end={item.end}
-              className={linkStyles}
+              className={`${linkStyles} ${
+                location.pathname === item.path ? "text-cyan-400" : ""
+              }`}
             >
-              {({ isActive }) => (
-                <>
-                  {item.label}
-
-                  {isActive && (
-                    <span className="absolute -bottom-1 left-0 h-0.5 w-full rounded-full bg-cyan-400" />
-                  )}
-                </>
-              )}
-            </NavLink>
+              {item.label}
+            </Link>
           ))}
 
           {/* Resume CTA */}
@@ -114,20 +121,17 @@ const Navbar = () => {
           <div className="border-t border-white/10 bg-[#0b0e14]/95 px-5 py-5 backdrop-blur-xl sm:px-8">
             <div className="container flex flex-col gap-2">
               {navItems.map((item) => (
-                <NavLink
-                  key={item.path}
+                <Link
+                  key={item.label}
                   to={item.path}
-                  end={item.end}
-                  className={({ isActive }) =>
-                    `rounded-lg px-4 py-3 text-sm font-medium transition ${
-                      isActive
-                        ? "bg-cyan-400/10 text-cyan-400"
-                        : "text-gray-300 hover:bg-white/5 hover:text-white"
-                    }`
-                  }
+                  className={`rounded-lg px-4 py-3 text-sm font-medium transition ${
+                    location.pathname === item.path
+                      ? "bg-cyan-400/10 text-cyan-400"
+                      : "text-gray-300 hover:bg-white/5 hover:text-white"
+                  }`}
                 >
                   {item.label}
-                </NavLink>
+                </Link>
               ))}
 
               <a
@@ -145,4 +149,5 @@ const Navbar = () => {
     </header>
   );
 };
+
 export default Navbar;
