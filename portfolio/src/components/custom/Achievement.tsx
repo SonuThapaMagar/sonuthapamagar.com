@@ -1,94 +1,151 @@
-import React from "react";
+import { FaTrophy, FaExternalLinkAlt } from "react-icons/fa";
+
 import deerImg from "../../../assets/deer.jpg";
-import hackImg from "../../../assets/hacks.jpg";
+import hacksImg from "../../../assets/hacks.jpg";
 import kusomImg from "../../../assets/kusom.jpg";
 import techImg from "../../../assets/tech.jpg";
 
-const achievements = [
+type AchievementItem = {
+  id: number;
+  title: string;
+  event: string;
+  recognition: string;
+  description: string;
+  year: string;
+  image: string;
+  link?: string;
+};
+
+const achievements: AchievementItem[] = [
   {
     id: 1,
-    title: "Deerhack Hackathon - Interactive Technology Track Winner",
+    title: "IoT-Based Solid Waste Management",
+    event: "Deerhack Hackathon",
+    recognition: "Interactive Technology Track Winner",
     description:
-      "Won the Interactive Technology track at Deerhack Hackathon for creating an IoT-based Solid Waste Management system, contributing to sustainable urban development with smart waste solutions.",
+      "Collaborated on an IoT-based solution addressing solid waste management through interactive technology and practical problem-solving.",
     year: "2024",
     image: deerImg,
-    link: "https://www.linkedin.com/in/sonu-thapa-magar-b281b8275/recent-activity/all/",
+    link: "https://www.linkedin.com/",
   },
   {
     id: 2,
-    title: "Nepal Hacks Security Pal - 1st Runner Up",
+    title: "Maatri — Maternal Health Solution",
+    event: "Nepal Hacks",
+    recognition: "1st Runner Up · Security Pal",
     description:
-      "Secured the 1st Runner Up position at Nepal Hacks for developing 'Maatri,' a maternal health-focused project aimed at improving health outcomes for mothers in Nepal through secure and accessible application.",
+      "Contributed to a maternal health-focused project designed to address healthcare challenges through technology and accessible digital solutions.",
     year: "2024",
-    image: hackImg,
-    link: "https://www.linkedin.com/in/sonu-thapa-magar-b281b8275/recent-activity/all/",
+    image: hacksImg,
+    link: "https://www.linkedin.com/",
   },
   {
     id: 3,
-    title: "KUSOM IS Hackathon - Runner Up",
+    title: "IoT-Based Waste Management",
+    event: "KUSOM IS Hackathon",
+    recognition: "Runner Up",
     description:
-      "Awarded Runner Up at the KUSOM IS Hackathon for presenting an innovative IoT-based Solid Waste Management project, helping improve waste management efficiency using modern technology.",
+      "Participated in developing an IoT-based waste management concept focused on improving waste handling through technology.",
     year: "2024",
     image: kusomImg,
-    link: "https://www.linkedin.com/in/sonu-thapa-magar-b281b8275/recent-activity/all/",
+    link: "https://www.linkedin.com/",
   },
   {
     id: 4,
-    title: "Girls in Tech - 5-Day IoT Workshop",
+    title: "Internet of Things & Robotics Workshop",
+    event: "Girls in Tech",
+    recognition: "5-Day Technical Workshop",
     description:
-      "Attended a 5-day IoT workshop by Girls in Robotics and AI, hosted by Miss Tech and the Robotics Association of Nepal. Gained hands-on experience in robotics, AI, electronics, drone simulation, and 3D printing.",
+      "Participated in hands-on learning across robotics, artificial intelligence, electronics, drone simulation, and 3D printing, hosted by Miss Tech and Robotics Association of Nepal.",
     year: "2024",
     image: techImg,
-    link: "https://www.linkedin.com/in/sonu-thapa-magar-b281b8275/recent-activity/all/",
   },
 ];
 
+const AchievementCard = ({ achievement }: { achievement: AchievementItem }) => {
+  return (
+    <article className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40">
+      <div className="relative overflow-hidden">
+        <img
+          src={achievement.image}
+          alt={`${achievement.event} achievement`}
+          loading="lazy"
+          className="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+
+        <span className="absolute right-4 top-4 rounded-full border border-white/10 bg-black/60 px-3 py-1 text-sm text-gray-200 backdrop-blur-md">
+          {achievement.year}
+        </span>
+      </div>
+
+      <div className="p-6">
+        <div className="flex items-start gap-3">
+          <div className="mt-1 rounded-lg bg-cyan-400/10 p-2 text-cyan-400">
+            <FaTrophy />
+          </div>
+
+          <div>
+            <p className="text-sm font-medium text-cyan-400">
+              {achievement.recognition}
+            </p>
+
+            <h3 className="mt-2 text-xl font-semibold text-white">
+              {achievement.event}
+            </h3>
+          </div>
+        </div>
+
+        <h4 className="mt-5 text-base font-medium text-gray-200">
+          {achievement.title}
+        </h4>
+
+        <p className="mt-3 text-sm leading-7 text-gray-400">
+          {achievement.description}
+        </p>
+
+        {achievement.link && (
+          <a
+            href={achievement.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-cyan-400 transition-colors hover:text-cyan-300"
+          >
+            View Achievement
+            <FaExternalLinkAlt />
+          </a>
+        )}
+      </div>
+    </article>
+  );
+};
+
 const Achievement = () => {
   return (
-    <section className="mt-12 mx-auto max-w-7xl px-6 md:px-12">
-      <h2 className="text-4xl font-bold text-center mb-12 gradient-text">
-        Achievements
-      </h2>
+    <main className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
+      <header className="max-w-3xl">
+        <p className="text-sm font-medium uppercase tracking-[0.2em] text-cyan-400">
+          Recognition & Learning
+        </p>
 
-      <div className="flex flex-col gap-16 mb-8">
-        {achievements.map((achievement, index) => (
-          <div
-            key={achievement.id}
-            className={`flex flex-col md:flex-row items-center gap-8 py-8 ${index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}
-          >
-            {/* Image Section */}
-            <div
-              className={`w-full md:w-1/2 ${index % 2 === 0 ? "md:ml-12" : "md:mr-12"}`}
-            >
-              <img
-                src={achievement.image}
-                alt={achievement.title}
-                className="w-full h-auto rounded-lg shadow-lg"
-              />
-            </div>
+        <h2 className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          Achievements & Experiences
+        </h2>
 
-            {/* Content Section */}
-            <div className="w-full md:w-1/2 flex flex-col justify-center">
-              <h3 className="text-3xl font-extrabold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-                {achievement.title} - {achievement.year}
-              </h3>
-              <p className="mt-2 text-lg text-gray-300 leading-relaxed">
-                {achievement.description}
-              </p>
-              <a
-                href={achievement.link}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <button className="mt-4 px-3 py-1.5 text-sm text-white rounded bg-gradient-to-r from-blue-500 to-blue-900 hover:from-blue-700 hover:to-purple-700 transition">
-                  Learn More
-                </button>
-              </a>
-            </div>
-          </div>
+        <p className="mt-5 text-base leading-8 text-gray-400 sm:text-lg">
+          Hackathons and technical learning experiences that shaped my
+          engineering journey through collaboration, experimentation, and
+          solving practical problems with technology.
+        </p>
+      </header>
+
+      <section className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {achievements.map((achievement) => (
+          <AchievementCard key={achievement.id} achievement={achievement} />
         ))}
-      </div>
-    </section>
+      </section>
+    </main>
   );
 };
 

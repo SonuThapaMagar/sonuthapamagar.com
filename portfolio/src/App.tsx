@@ -10,12 +10,11 @@ import Achievement from "./components/custom/Achievement";
 // Importing TwinklingStars
 import TwinklingStars from "./components/custom/Animation";
 import Chatbot from "./components/custom/Chatbot";
-import CustomCursor from "./components/custom/CustomCursor";
 
 function App() {
   return (
     <Router basename="/">
-      <CustomCursor />
+      {/* <CustomCursor /> */}
       {/* Background stars */}
       <div className="fixed inset-0 -z-10">
         <TwinklingStars />

@@ -1,133 +1,148 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { FaTimes } from "react-icons/fa";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { FaFileDownload, FaTimes } from "react-icons/fa";
 import { CiMenuFries } from "react-icons/ci";
+import { navItems } from "@/constants/navItems.constant";
 
 const Navbar = () => {
-  const [click, setClick] = useState(false);
-  const [scrolled, setScrolled] = useState(false); // state to track scroll position
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
 
-  const handleClick = () => {
-    setClick(!click);
-  };
+  // Close mobile menu whenever the route changes.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
 
+  // Add a subtle navbar background after scrolling.
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 0) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 20);
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
+  const linkStyles = ({ isActive }: { isActive: boolean }) =>
+    `relative py-2 text-sm font-medium transition-colors duration-200 ${
+      isActive ? "text-cyan-400" : "text-gray-300 hover:text-white"
+    }`;
+
   return (
-    <nav
-      className={`fixed top-0 left-0 w-full text-white  z-50 transition-all duration-300 ${
-        scrolled ? "backdrop-blur-md" : "" // apply blur when scrolled
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
+        scrolled
+          ? "border-white/10 bg-[#0b0e14]/90 shadow-lg shadow-black/10 backdrop-blur-xl"
+          : "border-transparent bg-[#0b0e14]/60 backdrop-blur-md"
       }`}
     >
-      <div className="container mx-auto flex items-center justify-between px-5 py-4 bg-transparent">
+      <nav
+        className="container flex h-20 items-center justify-between px-5 sm:px-8"
+        aria-label="Main navigation"
+      >
         {/* Logo */}
-        <Link to="/" className="cursor-pointer hover:text-blue-600 transition">
-          <div className="text-3xl font-bold">m.Sonu</div>
+        <Link
+          to="/"
+          className="text-2xl font-bold tracking-tight text-white transition hover:text-cyan-400"
+          aria-label="Sonu Thapa Magar - Home"
+        >
+          <span className="text-cyan-400">m.</span>Sonu
         </Link>
 
-        {/* Desktop Menu */}
-        <ul className="hidden lg:flex gap-8 text-base">
-          <li>
-            <Link
-              to="/"
-              className="cursor-pointer hover:text-blue-600 transition"
+        {/* Desktop navigation */}
+        <div className="hidden items-center gap-8 lg:flex">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              end={item.end}
+              className={linkStyles}
             >
-              Home
-            </Link>
-          </li>
-          <li>
-            <Link
-              to="/about"
-              className="cursor-pointer hover:text-blue-600 transition"
-            >
-              About
-            </Link>
-          </li>
-          <li>
-            <Link
-              to="/projects"
-              className="cursor-pointer hover:text-blue-600 transition"
-            >
-              Projects
-            </Link>
-          </li>
-          <li>
-            <Link
-              to="/achievement"
-              className="cursor-pointer hover:text-blue-600 transition"
-            >
-              Achievement
-            </Link>
-          </li>
-        </ul>
+              {({ isActive }) => (
+                <>
+                  {item.label}
 
-        {/* Mobile Menu Button */}
+                  {isActive && (
+                    <span className="absolute -bottom-1 left-0 h-0.5 w-full rounded-full bg-cyan-400" />
+                  )}
+                </>
+              )}
+            </NavLink>
+          ))}
+
+          {/* Resume CTA */}
+          <a
+            href="/resume.pdf"
+            download
+            className="inline-flex items-center gap-2 rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm font-semibold text-cyan-300 transition hover:border-cyan-400/60 hover:bg-cyan-400/20"
+          >
+            <FaFileDownload size={16} />
+            Resume
+          </a>
+        </div>
+
+        {/* Mobile menu toggle */}
         <button
           type="button"
-          className="block lg:hidden text-2xl"
-          onClick={handleClick}
-          aria-label="Toggle menu"
-          aria-expanded={click}
+          className="flex items-center justify-center rounded-lg border border-white/10 bg-white/5 p-2.5 text-gray-200 transition hover:bg-white/10 hover:text-cyan-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 lg:hidden"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-label={
+            menuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
         >
-          {click ? <FaTimes /> : <CiMenuFries />}
+          {menuOpen ? <FaTimes size={20} /> : <CiMenuFries size={24} />}
         </button>
-      </div>
+      </nav>
 
-      {/* Mobile Menu */}
-      {click && (
-        <div className="lg:hidden bg-slate-900">
-          <ul className="flex flex-col text-center text-sm py-4 space-y-2">
-            <li>
-              <Link
-                to="/"
-                onClick={handleClick}
-                className="hover:text-blue-600 transition cursor-pointer"
+      {/* Mobile navigation */}
+      <div
+        id="mobile-navigation"
+        className={`grid overflow-hidden transition-all duration-300 lg:hidden ${
+          menuOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+        aria-hidden={!menuOpen}
+      >
+        <div className="min-h-0">
+          <div className="border-t border-white/10 bg-[#0b0e14]/95 px-5 py-5 backdrop-blur-xl sm:px-8">
+            <div className="container flex flex-col gap-2">
+              {navItems.map((item) => (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    `rounded-lg px-4 py-3 text-sm font-medium transition ${
+                      isActive
+                        ? "bg-cyan-400/10 text-cyan-400"
+                        : "text-gray-300 hover:bg-white/5 hover:text-white"
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+
+              <a
+                href="/resume.pdf"
+                download
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-4 py-3 text-sm font-semibold text-[#0b0e14] transition hover:bg-cyan-300"
               >
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/about"
-                onClick={handleClick}
-                className="hover:text-blue-600 transition cursor-pointer"
-              >
-                About
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/projects"
-                onClick={handleClick}
-                className="hover:text-blue-600 transition cursor-pointer"
-              >
-                Projects
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/achievement"
-                className="cursor-pointer hover:text-blue-600 transition"
-              >
-                Achievement
-              </Link>
-            </li>
-          </ul>
+                <FaFileDownload size={16} />
+                Download Resume
+              </a>
+            </div>
+          </div>
         </div>
-      )}
-    </nav>
+      </div>
+    </header>
   );
 };
-
 export default Navbar;
