@@ -5,7 +5,6 @@ import Navbar from "./components/custom/Navbar";
 import Home from "./pages/Home";
 import About from "./components/custom/About";
 import Project from "./components/custom/Project";
-import Achievement from "./components/custom/Achievement";
 
 // Importing TwinklingStars
 import TwinklingStars from "./components/custom/Animation";
@@ -32,7 +31,6 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/projects" element={<Project />} />
-            <Route path="/achievement" element={<Achievement />} />
             <Route path="/resume" element={<Resume />} />
           </Routes>
           <Chatbot />
