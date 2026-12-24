@@ -2,7 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 // Import Components
 import Navbar from "./components/custom/Navbar";
-import Home from "./components/custom/Home";
+import Home from "./pages/Home";
 import About from "./components/custom/About";
 import Project from "./components/custom/Project";
 import Achievement from "./components/custom/Achievement";
@@ -10,6 +10,7 @@ import Achievement from "./components/custom/Achievement";
 // Importing TwinklingStars
 import TwinklingStars from "./components/custom/Animation";
 import Chatbot from "./components/custom/Chatbot";
+import Resume from "./pages/Resume";
 
 function App() {
   return (
@@ -32,6 +33,7 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/projects" element={<Project />} />
             <Route path="/achievement" element={<Achievement />} />
+            <Route path="/resume" element={<Resume />} />
           </Routes>
           <Chatbot />
         </div>

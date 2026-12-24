@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { FaFileDownload, FaTimes } from "react-icons/fa";
 import { CiMenuFries } from "react-icons/ci";
 import { navItems } from "@/constants/navItems.constant";
+import { File } from "lucide-react";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -46,14 +47,14 @@ const Navbar = () => {
   }, [location.pathname, location.hash]);
 
   const linkStyles =
-    "relative py-2 text-sm font-medium text-gray-300 transition-colors duration-200 hover:text-cyan-400";
+    "relative py-2 text-sm font-medium text-[#D9DCE8] transition-colors duration-200 hover:text-[#8C9CF9]";
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
         scrolled
-          ? "border-white/10 bg-[#0b0e14]/90 shadow-lg shadow-black/10 backdrop-blur-xl"
-          : "border-transparent bg-[#0b0e14]/60 backdrop-blur-md"
+          ? "border-white/10 bg-[#0C0E18]/90 shadow-lg shadow-black/10 backdrop-blur-xl"
+          : "border-transparent bg-[#0C0E18]/60 backdrop-blur-md"
       }`}
     >
       <nav
@@ -63,10 +64,10 @@ const Navbar = () => {
         {/* Logo */}
         <Link
           to="/#home"
-          className="text-2xl font-bold tracking-tight text-white transition hover:text-cyan-400"
+          className="text-2xl font-bold tracking-tight text-[#EEF0F6] transition hover:text-[#8C9CF9]"
           aria-label="Sonu Thapa Magar - Home"
         >
-          <span className="text-cyan-400">m.</span>Sonu
+          <span className="text-[#8C9CF9]">m.</span>Sonu
         </Link>
 
         {/* Desktop navigation */}
@@ -76,7 +77,7 @@ const Navbar = () => {
               key={item.label}
               to={item.path}
               className={`${linkStyles} ${
-                location.pathname === item.path ? "text-cyan-400" : ""
+                location.pathname === item.path ? "!text-[#8C9CF9]" : ""
               }`}
             >
               {item.label}
@@ -84,20 +85,18 @@ const Navbar = () => {
           ))}
 
           {/* Resume CTA */}
-          <a
-            href="/resume.pdf"
-            download
-            className="inline-flex items-center gap-2 rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm font-semibold text-cyan-300 transition hover:border-cyan-400/60 hover:bg-cyan-400/20"
+          <Link
+            to="/resume"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-3 py-2 font-semibold text-[#D9DCE8] transition hover:border-[#8C9CF9]/40 hover:bg-white/10"
           >
-            <FaFileDownload size={16} />
             Resume
-          </a>
+          </Link>
         </div>
 
         {/* Mobile menu toggle */}
         <button
           type="button"
-          className="flex items-center justify-center rounded-lg border border-white/10 bg-white/5 p-2.5 text-gray-200 transition hover:bg-white/10 hover:text-cyan-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 lg:hidden"
+          className="flex items-center justify-center rounded-lg border border-white/10 bg-white/5 p-2.5 text-[#D9DCE8] transition hover:bg-white/10 hover:text-[#8C9CF9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C9CF9] lg:hidden"
           onClick={() => setMenuOpen((open) => !open)}
           aria-label={
             menuOpen ? "Close navigation menu" : "Open navigation menu"
@@ -118,7 +117,7 @@ const Navbar = () => {
         aria-hidden={!menuOpen}
       >
         <div className="min-h-0">
-          <div className="border-t border-white/10 bg-[#0b0e14]/95 px-5 py-5 backdrop-blur-xl sm:px-8">
+          <div className="border-t border-white/10 bg-[#0C0E18]/95 px-5 py-5 backdrop-blur-xl sm:px-8">
             <div className="container flex flex-col gap-2">
               {navItems.map((item) => (
                 <Link
@@ -126,22 +125,20 @@ const Navbar = () => {
                   to={item.path}
                   className={`rounded-lg px-4 py-3 text-sm font-medium transition ${
                     location.pathname === item.path
-                      ? "bg-cyan-400/10 text-cyan-400"
-                      : "text-gray-300 hover:bg-white/5 hover:text-white"
+                      ? "bg-[#8C9CF9]/10 text-[#8C9CF9]"
+                      : "text-[#D9DCE8] hover:bg-white/5 hover:text-[#EEF0F6]"
                   }`}
                 >
                   {item.label}
                 </Link>
               ))}
 
-              <a
-                href="/resume.pdf"
-                download
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-4 py-3 text-sm font-semibold text-[#0b0e14] transition hover:bg-cyan-300"
+              <Link
+                to="/resume"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-6 py-3 font-semibold text-[#D9DCE8] transition hover:border-[#8C9CF9]/40 hover:bg-white/10"
               >
-                <FaFileDownload size={16} />
-                Download Resume
-              </a>
+                Resume
+              </Link>
             </div>
           </div>
         </div>

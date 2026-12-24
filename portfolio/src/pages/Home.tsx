@@ -7,16 +7,17 @@ import {
 } from "react-icons/fa";
 import { FiDownload } from "react-icons/fi";
 
-import Profile from "../../../assets/sonu.png";
-import MovieImg from "../../../assets/Movie recommendation system.png";
-import AslImg from "../../../assets/asl.jpg";
-import PortfolioImg from "../../../assets/portfolio.png";
-import deerImg from "../../../assets/deer.jpg";
-import hacksImg from "../../../assets/hacks.jpg";
-import kusomImg from "../../../assets/kusom.jpg";
-import techImg from "../../../assets/tech.jpg";
-import codeedLogo from "../../../assets/codeed-logo.png";
-import ubaLogo from "../../../assets/uba-logo.png";
+import Profile from "../../assets/sonu.png";
+import MovieImg from "../../assets/Movie recommendation system.png";
+import AslImg from "../../assets/asl.jpg";
+import PortfolioImg from "../../assets/portfolio.png";
+import deerImg from "../../assets/deer.jpg";
+import hacksImg from "../../assets/hacks.jpg";
+import kusomImg from "../../assets/kusom.jpg";
+import techImg from "../../assets/tech.jpg";
+import codeedLogo from "../../assets/codeed-logo.png";
+import ubaLogo from "../../assets/uba-logo.png";
+import { File } from "lucide-react";
 
 const LINKEDIN = "https://www.linkedin.com/in/sonu-thapa-magar-b281b8275/";
 const GITHUB = "https://github.com/SonuThapaMagar";
@@ -172,14 +173,12 @@ const Home = () => {
               <FaArrowRight size={14} />
             </Link>
 
-            <a
-              href="/resume.pdf"
-              download
+            <Link
+              to="/resume"
               className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-6 py-3 font-semibold text-[#D9DCE8] transition hover:border-[#8C9CF9]/40 hover:bg-white/10"
             >
-              <FiDownload size={16} />
-              Download Resume
-            </a>
+              Resume
+            </Link>
           </div>
 
           {/* Social Links */}
@@ -207,6 +206,7 @@ const Home = () => {
             </a>
           </div>
         </div>
+
         {/* Profile Image */}
         <div className="order-1 flex justify-center lg:order-2">
           <div className="relative">
