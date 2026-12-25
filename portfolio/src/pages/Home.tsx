@@ -22,7 +22,7 @@ import { File } from "lucide-react";
 const LINKEDIN = "https://www.linkedin.com/in/sonu-thapa-magar-b281b8275/";
 const GITHUB = "https://github.com/SonuThapaMagar";
 
-const section = "container mx-auto scroll-mt-24 px-6 py-24 sm:px-10";
+const section = "container mx-auto  px-6 py-24 sm:px-10";
 const heading =
   "text-3xl font-semibold tracking-tight text-[hsl(var(--foreground))] sm:text-4xl";
 const muted = "text-[hsl(var(--muted-foreground))]";
@@ -224,10 +224,7 @@ const Home = () => {
       </section>
 
       {/* Featured Projects */}
-      <section
-        id="projects"
-        className="container mx-auto scroll-mt-24 px-6 py-24 sm:px-10"
-      >
+      <section id="projects" className={section}>
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#8C9CF9]">
@@ -308,10 +305,7 @@ const Home = () => {
       </section>
 
       {/* Technology Section */}
-      <section
-        id="about"
-        className="container mx-auto scroll-mt-24 px-6 py-24 sm:px-10"
-      >
+      <section id="about" className="container mx-auto px-6 py-24 sm:px-10">
         {/* Header */}
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
@@ -363,7 +357,7 @@ const Home = () => {
       {/* Experience Section */}
       <section
         id="experience"
-        className="container mx-auto scroll-mt-24 px-6 py-24 sm:px-10"
+        className="container mx-auto  px-6 py-24 sm:px-10"
       >
         {/* Section Header */}
         <div className="max-w-3xl">
@@ -519,7 +513,7 @@ const Home = () => {
       {/* Education Section */}
       <section
         id="education"
-        className="container mx-auto scroll-mt-24 px-6 py-24 sm:px-10"
+        className="container mx-auto  px-6 py-24 sm:px-10"
       >
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           {/* Section Heading */}
@@ -591,7 +585,7 @@ const Home = () => {
       {/* Achievements Section */}
       <section
         id="achievements"
-        className="container mx-auto scroll-mt-24 px-6 py-24 sm:px-10"
+        className="container mx-auto  px-6 py-24 sm:px-10"
       >
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           {/* Section Introduction */}
