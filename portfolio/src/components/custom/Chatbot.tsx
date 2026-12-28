@@ -102,12 +102,12 @@ function Chatbot() {
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="animate-in fade-in slide-in-from-bottom-2 rounded-2xl border border-white/10 bg-[#1c2029] px-4 py-3 text-left text-sm text-gray-200 shadow-xl transition-all hover:border-cyan-400/40 hover:bg-[#252b37]"
+            className="animate-in fade-in slide-in-from-bottom-2 rounded-2xl border border-white/10 bg-[#141724] px-4 py-3 text-left text-sm text-[#D9DCE8] shadow-xl transition-all hover:border-[#8C9CF9]/40 hover:bg-[#1D2132]"
           >
-            <span className="block font-medium text-white">
+            <span className="block font-medium text-[#EEF0F6]">
               Have a question?
             </span>
-            <span className="mt-1 block text-xs text-gray-400">
+            <span className="mt-1 block text-xs text-[#A5ABC0]">
               Chat with my portfolio assistant
             </span>
           </button>
@@ -121,7 +121,7 @@ function Chatbot() {
           className="relative flex h-16 w-16 items-center justify-center rounded-full bg-transparent transition-transform duration-300 hover:scale-110"
         >
           {isOpen ? (
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-transparent text-gray-200 transition-colors hover:bg-white/10">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-transparent text-[#D9DCE8] transition-colors hover:bg-white/10">
               <X size={26} />
             </span>
           ) : (
@@ -135,7 +135,7 @@ function Chatbot() {
           {isLoading && (
             <span className="absolute right-0 top-0 flex h-4 w-4">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-              <span className="relative h-4 w-4 rounded-full border-2 border-[#171212] bg-green-400" />
+              <span className="relative h-4 w-4 rounded-full border-2 border-[#0C0E18] bg-green-400" />
             </span>
           )}
         </button>
@@ -143,27 +143,27 @@ function Chatbot() {
 
       {/* Chat window */}
       {isOpen && (
-        <Card className="fixed bottom-24 right-4 z-50 flex h-[min(580px,calc(100dvh-8rem))] w-[calc(100vw-2rem)] max-w-[390px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#11151d] text-white shadow-[0_20px_70px_rgba(0,0,0,0.5)] sm:right-6">
+        <Card className="fixed bottom-24 right-4 z-50 flex h-[min(580px,calc(100dvh-8rem))] w-[calc(100vw-2rem)] max-w-[390px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0C0E18] text-[#EEF0F6] shadow-[0_20px_70px_rgba(0,0,0,0.5)] sm:right-6">
           {/* Chat header */}
-          <CardHeader className="flex flex-row items-center justify-between border-b border-white/10 bg-[#171c26] px-4 py-3.5">
+          <CardHeader className="flex flex-row items-center justify-between border-b border-white/10 bg-[#141724] px-4 py-3.5">
             <div className="flex items-center gap-3">
-              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#252b37]">
+              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#1D2132]">
                 <img
                   src={chatbotAvatar}
                   alt="Portfolio assistant"
                   className="h-full w-full rounded-full object-contain"
                 />
 
-                <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#171c26] bg-green-400" />
+                <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#141724] bg-green-400" />
               </div>
 
               <div>
-                <CardTitle className="text-sm font-semibold text-white">
-                  Sonu's Portfolio Assistant
+                <CardTitle className="text-sm font-semibold text-[#EEF0F6]">
+                  Soi
                 </CardTitle>
 
-                <p className="mt-1 flex items-center gap-1.5 text-xs text-gray-400">
-                  <Sparkles size={12} className="text-cyan-400" />
+                <p className="mt-1 flex items-center gap-1.5 text-xs text-[#A5ABC0]">
+                  <Sparkles size={12} className="text-[#F7CD64]" />
                   Ask about my work and experience
                 </p>
               </div>
@@ -174,7 +174,7 @@ function Chatbot() {
               size="icon"
               onClick={() => setIsOpen(false)}
               aria-label="Close chatbot"
-              className="h-8 w-8 rounded-lg text-gray-400 hover:bg-white/5 hover:text-white"
+              className="h-8 w-8 rounded-lg text-[#A5ABC0] hover:bg-white/5 hover:text-[#EEF0F6]"
             >
               <X size={18} />
             </Button>
@@ -204,8 +204,8 @@ function Chatbot() {
                     <div
                       className={`min-w-0 max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-6 ${
                         message.role === "user"
-                          ? "rounded-br-md bg-cyan-500 text-[#07111a]"
-                          : "rounded-bl-md border border-white/[0.06] bg-[#1d2430] text-gray-200"
+                          ? "rounded-br-md bg-[#8C9CF9] text-[#0C0E18]"
+                          : "rounded-bl-md border border-white/[0.06] bg-[#1D2132] text-[#D9DCE8]"
                       }`}
                     >
                       {message.role === "assistant" ? (
@@ -219,7 +219,7 @@ function Chatbot() {
 
                     {/* User avatar - right side */}
                     {message.role === "user" && (
-                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-semibold text-gray-300">
+                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-semibold text-[#D9DCE8]">
                         You
                       </div>
                     )}
@@ -229,7 +229,7 @@ function Chatbot() {
                 {/* Suggested questions */}
                 {messages.length === 1 && !isLoading && (
                   <div className="space-y-3">
-                    <p className="text-xs font-medium text-gray-500">
+                    <p className="text-xs font-medium text-[#A5ABC0]">
                       Suggested questions
                     </p>
 
@@ -239,7 +239,7 @@ function Chatbot() {
                           key={question}
                           type="button"
                           onClick={() => handleSendMessage(question)}
-                          className="rounded-xl border border-white/10 bg-[#171c26] px-3 py-2 text-left text-xs text-gray-300 transition-colors hover:border-cyan-400/40 hover:bg-cyan-400/5 hover:text-cyan-300"
+                          className="rounded-xl border border-white/10 bg-[#141724] px-3 py-2 text-left text-xs text-[#D9DCE8] transition-colors hover:border-[#8C9CF9]/40 hover:bg-[#8C9CF9]/5 hover:text-[#B9C3FC]"
                         >
                           {question}
                         </button>
@@ -251,11 +251,11 @@ function Chatbot() {
                 {/* Typing indicator */}
                 {isLoading && (
                   <div className="flex justify-start">
-                    <div className="flex items-center gap-2 rounded-2xl rounded-bl-md border border-white/[0.06] bg-[#1d2430] px-4 py-3">
-                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-400 [animation-delay:-0.3s]" />
-                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-400 [animation-delay:-0.15s]" />
-                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-400" />
-                      <span className="ml-1 text-xs text-gray-400">
+                    <div className="flex items-center gap-2 rounded-2xl rounded-bl-md border border-white/[0.06] bg-[#1D2132] px-4 py-3">
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#8C9CF9] [animation-delay:-0.3s]" />
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#8C9CF9] [animation-delay:-0.15s]" />
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#8C9CF9]" />
+                      <span className="ml-1 text-xs text-[#A5ABC0]">
                         Thinking
                       </span>
                     </div>
@@ -268,8 +268,8 @@ function Chatbot() {
           </CardContent>
 
           {/* Input area */}
-          <div className="border-t border-white/10 bg-[#171c26] p-3">
-            <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#11151d] p-1.5 transition-colors focus-within:border-cyan-400/50">
+          <div className="border-t border-white/10 bg-[#141724] p-3">
+            <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#0C0E18] p-1.5 transition-colors focus-within:border-[#8C9CF9]/50">
               <input
                 type="text"
                 value={input}
@@ -284,7 +284,7 @@ function Chatbot() {
                 maxLength={1000}
                 placeholder="Ask me something..."
                 aria-label="Type your message"
-                className="h-9 min-w-0 flex-1 bg-transparent px-2 text-sm text-white outline-none placeholder:text-gray-500 disabled:opacity-50"
+                className="h-9 min-w-0 flex-1 bg-transparent px-2 text-sm text-[#EEF0F6] outline-none placeholder:text-[#A5ABC0] disabled:opacity-50"
               />
 
               <Button
@@ -292,13 +292,13 @@ function Chatbot() {
                 disabled={isLoading || !input.trim()}
                 onClick={() => handleSendMessage()}
                 aria-label="Send message"
-                className="h-9 w-9 shrink-0 rounded-lg bg-cyan-500 text-[#07111a] transition-colors hover:bg-cyan-400 disabled:bg-gray-700 disabled:text-gray-500"
+                className="h-9 w-9 shrink-0 rounded-lg bg-[#8C9CF9] text-[#0C0E18] transition-colors hover:bg-[#B9C3FC] disabled:bg-[#2A2E41] disabled:text-[#A5ABC0]"
               >
                 <Send size={17} />
               </Button>
             </div>
 
-            <p className="mt-2 text-center text-[10px] text-gray-500">
+            <p className="mt-2 text-center text-[10px] text-[#A5ABC0]">
               Portfolio assistant · Answers based on Sonu's information
             </p>
           </div>
