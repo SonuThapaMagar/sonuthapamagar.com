@@ -10,10 +10,12 @@ import Project from "./components/custom/Project";
 import TwinklingStars from "./components/custom/Animation";
 import Chatbot from "./components/custom/Chatbot";
 import Resume from "./pages/Resume";
+import ScrollToTop from "./components/custom/ScrollToTop";
 
 function App() {
   return (
     <Router basename="/">
+      <ScrollToTop />
       {/* <CustomCursor /> */}
       {/* Background stars */}
       <div className="fixed inset-0 -z-10">
