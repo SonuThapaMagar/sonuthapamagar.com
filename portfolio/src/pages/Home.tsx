@@ -6,7 +6,7 @@ import {
   FaExternalLinkAlt,
 } from "react-icons/fa";
 
-import Profile from "../../assets/sonu.png";
+import Profile from "/profile.jpg";
 import {
   LINKEDIN_URL,
   GITHUB_URL,
@@ -103,11 +103,11 @@ const Home = () => {
         <div className="order-1 flex justify-center lg:order-2">
           <div className="relative">
             <div className="absolute -inset-4 rounded-full bg-[#8C9CF9]/10 blur-2xl" />
-            <div className="relative p-3 shadow-2xl shadow-black/30">
+            <div className="relative p-3 shadow-full shadow-black/30">
               <img
                 src={Profile}
                 alt="Sonu Thapa Magar, Software Engineer"
-                className="h-[240px] w-[240px] rounded-xl object-cover sm:h-[360px] sm:w-[360px] lg:h-[420px] lg:w-[420px]"
+                className="h-[240px] w-[240px] rounded-full object-cover sm:h-[360px] sm:w-[360px] lg:h-[420px] lg:w-[420px]"
               />
             </div>
           </div>
