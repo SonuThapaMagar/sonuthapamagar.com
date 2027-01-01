@@ -2,7 +2,7 @@
 
 ## 1. About Me
 
-Sonu Thapa Magar is a frontend engineer from Nepal with professional experience building web applications using React, TypeScript, and modern frontend technologies. She has over one year of professional software development experience and is working toward becoming an engineer with expertise across full-stack development and Artificial Intelligence and Machine Learning.
+Sonu Thapa Magar is a frontend engineer based in Nepal, with professional experience building web applications using React, TypeScript, and modern frontend technologies. She has over one year of professional software development experience and is working toward becoming an engineer with expertise across full-stack development and Artificial Intelligence and Machine Learning.
 
 She completed a Bachelor of Information and Communication Technology (BICT) degree from Virinchi College, Nepal, affiliated with Asia e University, Malaysia, in August 2026. She graduated with a GPA of 3.72.
 
@@ -141,9 +141,11 @@ The recommendation engine uses TF-IDF to represent movie features and cosine sim
 - Recommendation techniques: TF-IDF and cosine similarity
 - Deployment: Vercel
 
-**Feature status:** The deployed application’s features work except for the Explore feature, which is currently not working.
+**Feature status:** All features of the deployed application are working, including Explore.
 
 ### 4.2 ASL Hand Detection and Sign Classification
+
+**Headline results:** ResNet18 reached 96.82% validation accuracy on 36 ASL classes (digits 0–9 and letters a–z), and the YOLO hand detector reached 0.972 mAP@50.
 
 This computer-vision project recognizes American Sign Language (ASL) digits from 0–9 and lowercase letters from a–z.
 
@@ -194,7 +196,7 @@ ResNet18 achieved the best results among the compared classifiers, with 96.82% v
 
 In the reported end-to-end demonstration, an input image was detected, cropped, and classified as the sign "j" with 98.55% confidence.
 
-**Evaluation limitation:** Five-fold stratified cross-validation of the custom CNN produced an average accuracy of 28.23%, considerably lower than its 89.86% single-split validation accuracy. The evaluation setup needs further debugging, particularly class-label mapping, preprocessing, and training data. This result is an important limitation and should not be hidden when discussing the project.
+**Known limitation and next step:** Five-fold stratified cross-validation of the custom CNN produced an average accuracy of 28.23%, considerably lower than its 89.86% single-split validation accuracy. This gap shows that the cross-validation setup has a problem. Sonu's next step is to debug it, starting with class-label mapping, preprocessing, and training data, and then re-run the cross-validation. This limitation is important and should not be hidden when discussing the project.
 
 **Technologies:** Python, PyTorch, torchvision, OpenCV, Pillow, Ultralytics YOLO, scikit-learn, Google Colab.
 
@@ -267,9 +269,9 @@ This is a software engineering and Python programming project, rather than a mac
 
 Sonu has also contributed to the following web and software projects:
 
-### Omnidesk
+### Omnidesk (company project)
 
-A real-time messaging interface built with React, WebSockets, REST APIs, and Tailwind CSS. It supports live chat, instant updates, authentication, and messaging workflows.
+Omnidesk is a company project that Sonu contributed to as part of her professional work. It is a real-time messaging interface built with React, WebSockets, REST APIs, and Tailwind CSS. It supports live chat, instant updates, authentication, and messaging workflows.
 
 ### Veritas HR
 
@@ -287,7 +289,35 @@ A sports booking system built using Java Spring Boot, WebSockets, eSewa integrat
 
 A course catalog and course detail interface built with React, TypeScript, and Tailwind CSS, featuring reusable components and responsive layouts.
 
-## 6. Career Goals and Interests
+## 6. Personal Projects on GitHub
+
+These are Sonu's personal projects. Their source code is public on her GitHub profile.
+
+### Personal Portfolio
+
+A portfolio website built with React and Tailwind CSS to showcase Sonu's skills and projects. It includes an AI chatbot that answers questions about her using retrieval-augmented generation (RAG).
+
+**Source code:** https://github.com/SonuThapaMagar/Portfolio
+
+### Weather App
+
+A real-time weather app that provides location-based weather updates with a clean and simple interface.
+
+**Source code:** https://github.com/SonuThapaMagar/weatherApp
+
+### Zest Fitness
+
+A fitness app designed to help users track their progress, set goals, and stay motivated with a smooth, interactive experience.
+
+**Source code:** https://github.com/SonuThapaMagar/Zest-Fitness
+
+### Ride Rental
+
+A ride rental app that allows users to rent a bike or scooter and ride on their own schedule.
+
+**Source code:** https://github.com/SonuThapaMagar/RideRental
+
+## 7. Career Goals and Interests
 
 Sonu wants to grow beyond frontend development and become an engineer with strong full-stack and AI/ML capabilities.
 
@@ -300,20 +330,25 @@ She is interested in:
 - Exploring research problems and practical applications of AI.
 - Creating useful technologies that solve real-world problems.
 
-Her research specialization is not yet decided. He is currently exploring different areas of AI/ML to identify the field that best matches her interests.
+Sonu's research specialization is not yet decided. She is currently exploring different areas of AI/ML to identify the field that best matches her interests.
 
-## 7. Contact and Online Presence
+## 8. Contact and Online Presence
 
+- Location: Nepal. Open to on-site work in the Kathmandu Valley and to remote work.
 - Email: sonumagar787@gmail.com
 - Portfolio: https://sonutmagar.com.np
 - LinkedIn: https://www.linkedin.com/in/sonu-thapa-magar-b281b8275/
-- GitHub username: SonuThapaMagar
+- GitHub: https://github.com/SonuThapaMagar (profile name: Sonu Magar)
 
-## 8. Frequently Asked Questions
+## 9. Frequently Asked Questions
 
 **Who is Sonu Thapa Magar?**
 
-Sonu is a frontend engineer from Nepal with over one year of professional software development experience. He is currently learning AI/ML and working toward becoming an engineer with full-stack and AI/ML capabilities.
+Sonu is a frontend engineer based in Nepal, with over one year of professional software development experience. She is currently learning AI/ML and working toward becoming an engineer with full-stack and AI/ML capabilities.
+
+**Where is Sonu based, and is she open to remote work?**
+
+Sonu lives in Nepal. She is open to on-site work in the Kathmandu Valley and to remote work.
 
 **What is Sonu's current AI/ML skill level?**
 
@@ -333,11 +368,15 @@ YOLO first detects the hand and produces a bounding box. The cropped hand image 
 
 **What is the WatchNext project?**
 
-WatchNext is a full-stack movie recommendation application using React, TypeScript, FastAPI, PostgreSQL, TF-IDF, and cosine similarity. Its deployed features work except for Explore.
+WatchNext is a full-stack movie recommendation application using React, TypeScript, FastAPI, PostgreSQL, TF-IDF, and cosine similarity. All of its deployed features work, including Explore.
 
 **Has Sonu completed professional full-stack work?**
 
 Sonu completed a Full Stack Internship at UBA Solutions and has worked with backend integration and full-stack technologies in software projects. Her professional role at Codeed Incorporated is Frontend Developer.
+
+**Where can I see Sonu's code?**
+
+Sonu's GitHub profile is https://github.com/SonuThapaMagar. Her personal projects are listed in the Personal Projects section, each with a link to its source code.
 
 **What is Sonu's long-term goal?**
 
@@ -347,7 +386,7 @@ To become an engineer who contributes to research, engineering, and innovation, 
 
 They can contact her at sonumagar787@gmail.com, through her portfolio at https://sonutmagar.com.np, or through her LinkedIn profile at https://www.linkedin.com/in/sonu-thapa-magar-b281b8275/.
 
-## 9. Chatbot Answering Rules
+## 10. Chatbot Answering Rules
 
 The portfolio chatbot must follow these rules:
 
@@ -361,3 +400,4 @@ The portfolio chatbot must follow these rules:
 8. If the retrieved information does not answer a question, say that the information is not currently available in the portfolio knowledge base.
 9. When a visitor asks for additional information or wants to connect, direct them to Sonu's email, portfolio, or LinkedIn profile.
 10. Never guess an answer just to provide a response. Accuracy is more important than answering every question.
+11. Always refer to Sonu with the pronouns she/her.
